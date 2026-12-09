@@ -1,8 +1,8 @@
 \documentclass[10pt,letterpaper]{article}
 
-\usepackage[UTF8,fontset=macnew,linespread=1.02]{ctex}
+\usepackage[UTF8,fontset=macnew,linespread=0.98]{ctex}
 \usepackage[T1]{fontenc}
-\usepackage[top=0.52in,bottom=0.52in,left=0.68in,right=0.68in]{geometry}
+\usepackage[top=0.40in,bottom=0.40in,left=0.60in,right=0.60in]{geometry}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{graphicx}
@@ -19,15 +19,15 @@
   {}{0em}
   {}
   [\titlerule]
-\titlespacing*{\section}{0pt}{6.5pt}{3.5pt}
+\titlespacing*{\section}{0pt}{5pt}{2.5pt}
 
 % Compact bullet list matching 10pt hanging indent
 \setlist[itemize]{
   leftmargin=10pt,
   label=\textbullet,
-  itemsep=2pt,
-  parsep=0.5pt,
-  topsep=1pt
+  itemsep=1.2pt,
+  parsep=0.2pt,
+  topsep=0.8pt
 }
 
 \begin{document}
@@ -40,7 +40,7 @@
   \texttt{huang-zirun.github.io}
   \textbf{~$\cdot$~}
   \texttt{github.com/huang-zirun} \\[2pt]
-  天津大学 \textbf{~$\cdot$~} 电子信息硕士在读 \textbf{~$\cdot$~} 更新时间：2026 年 11 月 22 日
+  天津大学 \textbf{~$\cdot$~} 电子信息硕士在读 \textbf{~$\cdot$~} 更新时间：2026 年 12 月 4 日
 \end{center}
 
 \vspace{-4pt}
@@ -63,18 +63,18 @@
 \section{实习经历}
 
 \begin{itemize}[leftmargin=0pt,label={}]
-  \item \companylogo{../img/logos/volcengine.png}\textbf{字节跳动 $\cdot$ 火山引擎} \hfill 2026.10 -- 至今 \\
-  \textbf{后端开发实习生} $\cdot$ \emph{技术栈：Go, PostgreSQL, Agent Runtime (ACP / Codex / MCP), 知识蒸馏}
-  \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=2.5pt,topsep=1.5pt]
-    \item \textbf{1. Agent 每日评测自迭代修复链路} \\
-    \textbf{[背景]} 团队助理每日 176 道核心题全量评测跑完需 4--6 小时；一旦有题目掉分或报错，研发需逐条翻执行日志找原因、手改代码或提示词再重跑全量集验证，日常维护耗时高。 \\
-    \textbf{[动作]} 负责后端评测自迭代链路开发，用 Go 搭起「日志对比找根因 $\rightarrow$ 沙箱自动写修复代码 $\rightarrow$ 飞书卡片人工确认 $\rightarrow$ 独立测试实例快速回放」闭环；调用 1M 长上下文模型对比当天、昨天和上周四三份执行日志，滤除限流与超时报错并归入 10 类标准根因；在离线沙箱按「Go 代码/脚本 $>$ Skill $>$ 提示词」优先级自动生成修复补丁与复现单测（限制修改 $\le$ 10 个非测试文件、200 行以内并隔离核心配置目录）；推送飞书卡片支持交互修改方案并延迟创建 Draft MR，自动拉起独立候选测试进程与隔离数据库分两轮快速回放（首轮失败题 + 守门题，次轮 41 道核心题）。 \\
-    \textbf{[结果]} 将修复后的回归验证耗时从 \textbf{4--6 小时压缩至约 30 分钟}，研发在飞书卡片确认方案即可完成验证与上线审批，大幅减轻团队助理日常迭代的维护负担。
+  \item \companylogo{../img/logos/volcengine.png}\textbf{字节跳动 $\cdot$ 火山引擎} \hfill 2026.10 -- 2026.12 \\
+  \textbf{后端开发实习生} $\cdot$ \emph{技术栈：Go, PostgreSQL, Python, Agent Runtime (ACP / Codex / MCP), LLM Wiki / 知识蒸馏}
+  \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=2pt,topsep=1pt]
+    \item \textbf{1. 评测驱动的 Agent 自迭代修复与工程调优} \\
+    \textbf{[背景]} 团队助理每日 5 个核心评测集（252 题）此前直接跑在日常测试环境上，夜间频繁发版打断长连接且裁判模型常遇限流，完成率一度仅约 60\%（约 150 题）；同时全量回归需 4--6 小时，题目掉分或报错后全靠研发手动翻日志改代码，维护成本高。 \\
+    \textbf{[动作]} （1）\textbf{评测隔离与自动修复闭环}：将每日评测迁至独立候选测试实例和隔离数据库，通过文件锁与占用记录让定时评测和自迭代任务排队执行；仅同步白名单评测账号凭据，增加到点自动结束排队实验及截止前 30 分钟停开新失败重跑机制，并推进接入方舟私有评估模型。基于 Go 和 PostgreSQL 搭建自动修复闭环与管理后台：先用 1M 上下文模型对比当天、昨天和上周三轮执行日志，归类出 10 种常见错误原因；再在离线沙箱按「优先改 Go 代码和脚本、其次改 Skill、最后改提示词」顺序生成补丁与复现单测；随后发飞书审批卡片支持直接确认或补充意见重写，确认后再创建 Draft MR，并拉起独立候选测试实例分两轮快速验证（首轮复测错题和同类历史高分题，次轮跑 41 道核心题）。（2）\textbf{基于评测轨迹的工具链与上下文调优}：针对跨代码仓漏查、权限逐条重复查询、返回报文超 64 KiB 校验失败及报错泄露风险，为 MCP 代码检索补齐跨仓搜索与数据来源范围标记，开发批量权限查询与按用户隔离的 180 秒本地缓存（支持多字段筛选和双权限集对比），在工具报错时返回脱敏纠偏指引并完善 7 个共享 Skill 的权限查询规范，同时按场景按需加载提示词并清理多层重复指令（常规问答每轮默认加载再减约 1.7 万字符）。 \\
+    \textbf{[结果]} 修复后回归验证耗时从 \textbf{4--6 小时缩短至约 30 分钟}；每日评测连续多日稳定完成 \textbf{252/252 题且零平台异常}，最新大盘 5 个评测集中 \textbf{3 个结果分达 100\%}、GoldenSet 达 \textbf{99.25\%}、过程分 \textbf{97.1\%--100\%}；41 题核心集隔离回归平均耗时降 \textbf{7.1\%}（中位降 \textbf{16.0\%}），DeepSeek 严格评估器同批对比题通过率提升 \textbf{21.1 个百分点}，抽检 152 条工具报错记录敏感信息 \textbf{0 泄漏}；38 道错题定向回归累计恢复 \textbf{76.3\%（29/38）}，核心基准题无退化。
 
-    \item \textbf{2. 知识库蒸馏与火山引擎业务接入} \\
-    \textbf{[背景]} 团队业务并入火山引擎后，团队助理需扩展支持火山侧产商品规则答疑与线上排障；但火山侧业务知识分散在 100 多个后端代码仓库和历史文档中，产品、运营与技术运营（TO）查规则或排查数据异常时仍需频繁找研发看代码、查库。 \\
-    \textbf{[动作]} 结合知识蒸馏 Skill 按「以仓库为主、文档为辅，代码定事实、文档定业务含义」思路，参与搭建「中央导航知识库 + 子系统代码仓知识库」两层结构，完成火山侧 \textbf{103 个后端代码仓库}与核心技术文档的知识蒸馏，并在助理后端实现从群聊排障问答上下文自动提炼沉淀新知识条目的功能；配合打通业务数据查询 CLI、线上日志监控与分布式配置中心工具链，支持按「会话指定系统 $\rightarrow$ 所在飞书群默认场景 $\rightarrow$ 提问人角色」动态路由；独立负责火山业务评测集建设，清洗、标注并上线 \textbf{171 道}基准评测题（知识问答 119 题、产商品规则 29 题、数据查询 23 题）。 \\
-    \textbf{[结果]} 让团队助理平滑承接火山引擎业务线的知识检索、代码定位与线上数据/日志排查需求，产品、运营和 TO 在飞书群内即可自助核对跨系统产商品规则与客户数据异常，建立火山侧日常评测基线并减少业务融合期一线研发跨团队答疑与手动捞数的人力消耗。
+    \item \textbf{2. 面向火山引擎的类 LLM Wiki 多源知识库构建与持续演进} \\
+    \textbf{[背景]} 团队业务并入火山引擎后，产商品规则、运营流程和代码逻辑分散在 100 多个后端仓库与海量飞书文档中。初版知识库仅收录研发文档空间，对照评测显示引用率仅 \textbf{0/14}、平均耗时反增 \textbf{46.3\%}，62 份高频业务运营手册全部缺失；融合期方案高频变更也导致人工维护滞后。 \\
+    \textbf{[动作]} （1）\textbf{类 LLM Wiki 知识提取与架构搭建}：遵循「代码定事实、文档定业务含义」搭建自动知识编译流水线——拉取原始文档与代码快照，由 Agent 提炼为带双向链接和全局目录的结构化 Wiki 页面，保留源链接、版本号与 SHA-256 指纹并自动检查质量与失效链接；覆盖火山侧 \textbf{103 个后端代码仓库}与核心文档（累计维护 \textbf{2,300 余篇}知识页），封装为独立查询 Skill 接入团队助理动态路由及业务数据、日志和配置查询工具。（2）\textbf{补齐运营盲区与自动增量更新}：根据对照评测缺口，分 11 批补充提炼 \textbf{128 篇}火山业务运营手册（覆盖 C360 总览、客户、商机报价、合同投标、伙伴管理及权限指南）和 \textbf{15 篇}火山与飞书融合技术文档，全部通过质检且无失效链接；开发基于版本比对的定时增量流水线，源文档停止编辑满 12 小时后自动重新提炼并提交 MR 同步。（3）\textbf{评测基线与全仓安全清理}：独立清洗、标注并上线 \textbf{171 道}火山基准评测题（知识问答 119 题、产商品规则 29 题、数据查询 23 题）并补齐火山评测账号隔离授权；处置硬编码 Token 告警时扫描全仓 \textbf{85,477 个文件}，批量脱敏 \textbf{6 类}存量明文凭证（60 个文件）并刷新指纹。 \\
+    \textbf{[结果]} 定时增量流水线已稳定自动合入 \textbf{11 轮更新 MR（同步 36 篇变更文档）}，解决融合期知识滞后问题；补齐运营与融合文档后火山抽样通过率提升约 \textbf{4 倍}并建立日常评测基线；复查确认仓库内无残留明文凭证，支持产品、运营和 TO 在飞书群内自助核对跨系统规则与排查数据异常。
   \end{itemize}
 
   \item \companylogo{../img/logos/feishu.png}\textbf{字节跳动 $\cdot$ 飞书} \hfill 2026.06 -- 2026.10 \\

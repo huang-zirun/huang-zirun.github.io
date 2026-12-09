@@ -69,54 +69,55 @@ nav_order: 1
             <span class="lang-zh"><em>黄宇场</em></span>
           </div>
           <div class="periodical">
-            <span class="lang-en"><em>ByteDance Inc. (Volcano Engine)</em>, Oct 2026 – Present</span>
-            <span class="lang-zh"><em>字节跳动 · 火山引擎</em>，2026.10 – 至今</span>
+            <span class="lang-en"><em>ByteDance Inc. (Volcano Engine)</em>, Oct 2026 – Dec 2026</span>
+            <span class="lang-zh"><em>字节跳动 · 火山引擎</em>，2026.10 – 2026.12</span>
           </div>
           <div class="project-tech-stack">
             <span class="tech-tag">Go</span>
             <span class="tech-tag">PostgreSQL</span>
+            <span class="tech-tag">Python</span>
             <span class="tech-tag">Agent Runtime (ACP / Codex / MCP)</span>
-            <span class="tech-tag">RAG / Skill</span>
+            <span class="tech-tag">LLM Wiki / Skill</span>
           </div>
           <div class="exp-projects-group">
             <div class="exp-subproject">
               <div class="exp-subproject-title">
-                <span class="lang-en">1. Automated Daily Evaluation Self-Repair Pipeline</span>
-                <span class="lang-zh">1. Agent 每日评测自迭代修复链路</span>
+                <span class="lang-en">1. Eval-Driven Agent Self-Iteration &amp; Toolchain Optimization</span>
+                <span class="lang-zh">1. 评测驱动的 Agent 自迭代修复与工程调优</span>
               </div>
               <div class="star-list">
                 <div class="star-row">
-                  <span class="lang-en"><span class="star-badge star-context">Context</span>Running the daily 176-case core benchmark suite for the Team Assistant took 4–6 hours; when cases regressed or failed, engineers had to manually inspect execution logs, patch code or prompts, and rerun the full suite.</span>
-                  <span class="lang-zh"><span class="star-badge star-context">背景</span>团队助理每日 176 道核心题全量评测跑完需 4–6 小时；一旦有题目掉分或报错，研发需逐条翻执行日志找原因、手改代码或提示词再重跑全量集验证，日常维护耗时高。</span>
+                  <span class="lang-en"><span class="star-badge star-context">Context</span>Running the daily 5-suite benchmark (252 cases) on the shared Staging environment suffered from nightly deployment interrupts and judge model rate limits (~60% completion), while full regression took 4–6 hours and required manual log debugging and code patching.</span>
+                  <span class="lang-zh"><span class="star-badge star-context">背景</span>团队助理每日 5 个核心评测集（252 题）此前直接跑在日常测试环境上，夜间频繁发版和裁判模型限流导致完成率一度只有约 60%（约 150 题）；同时全量回归耗时 4–6 小时，题目掉分或报错后全靠研发手动翻日志改代码。</span>
                 </div>
                 <div class="star-row">
-                  <span class="lang-en"><span class="star-badge star-action">Actions</span>Built an automated diagnosis-to-verification loop in Go: used a 1M-context model to diff traces across current, previous-day, and weekly baseline runs into 10 root-cause categories; synthesized unit-test-backed fixes in an offline sandbox prioritized by <em>Go code/scripts &gt; Skills &gt; Prompts</em> (&le; 10 non-test files, &le; 200 LOC, isolating core configs); paired with interactive Feishu card approval and a two-stage fast replay on an isolated candidate instance and database.</span>
-                  <span class="lang-zh"><span class="star-badge star-action">动作</span>负责后端评测自迭代链路开发，用 Go 搭起「调用 1M 长上下文对比三期日志找 10 类根因 → 离线沙箱按 Go 代码/脚本 &gt; Skill &gt; 提示词优先级自动生成补丁与复现单测（限制 &le; 10 个非测试文件、200 行以内并隔离核心配置） → 飞书卡片交互修改方案并延迟创建 Draft MR → 独立候选测试进程与隔离数据库两轮快速回放」闭环。</span>
+                  <span class="lang-en"><span class="star-badge star-action">Actions</span>Migrated daily benchmarks to an isolated candidate instance and database with file-lock/lease queuing, whitelisted credential sync, deadline auto-termination with a 30-minute retry cutoff, and private Ark judge model integration. Built the Go + PostgreSQL auto-repair loop (1M-context 3-run trace diff across 10 common causes, offline sandbox patching and reproduction tests prioritizing Go code/scripts over Skills and Prompts, interactive Feishu approval cards with feedback regeneration before Draft MR creation, and two-stage fast replay on failed/related high-scoring cases plus 41 core cases) and admin console. Guided by regression traces, added cross-repo MCP search with explicit data-source boundaries, batch permission lookup with per-user 180s caching, redacted tool-error guidance across 7 shared Skills, and conditional prompt loading cutting ~17k default per-turn characters.</span>
+                  <span class="lang-zh"><span class="star-badge star-action">动作</span>将每日评测迁至独立候选测试实例和隔离数据库，通过文件锁与占用记录实现定时评测与自迭代任务排队执行，补齐白名单凭据同步、到点自动结束与截止前 30 分钟停开失败重跑，并接入方舟私有评估模型。基于 Go 和 PostgreSQL 搭建自动修复闭环与管理后台（1M 上下文对比三轮日志归类 10 种常见错误原因，离线沙箱按 Go 代码/脚本 &gt; Skill &gt; 提示词顺序生成补丁与复现单测，飞书审批卡片支持直接确认或意见重写后再建 Draft MR，独立候选实例两轮快速验证）；结合评测轨迹为 MCP 检索补齐跨仓搜索与数据来源标记，开发批量权限查询与按用户隔离的 180 秒本地缓存、脱敏报错纠偏指引，并按需裁剪提示词使每轮默认加载再减少约 1.7 万字符。</span>
                 </div>
                 <div class="star-row">
-                  <span class="lang-en"><span class="star-badge star-result">Results</span>Compressed post-fix regression verification from <b>4–6 hours to ~30 minutes</b>, allowing engineers to confirm fixes directly via Feishu cards and eliminating daily manual log debugging.</span>
-                  <span class="lang-zh"><span class="star-badge star-result">结果</span>将修复后的回归验证耗时从 <b>4–6 小时压缩至约 30 分钟</b>，研发在飞书卡片确认方案即可完成验证与上线审批，大幅减轻团队助理日常迭代的维护负担。</span>
+                  <span class="lang-en"><span class="star-badge star-result">Results</span>Reduced post-fix regression from <b>4–6 hours to ~30 minutes</b> and stabilized daily runs to consecutive <b>252/252 completions with zero platform errors</b> (<b>100%</b> outcome scores on 3 of 5 suites, <b>99.25%</b> on GoldenSet, <b>97.1%–100%</b> process scores). Cut 41-case average latency by <b>7.1%</b> (median <b>-16.0%</b>), lifted strict DeepSeek judge pass rate by <b>+21.1 pp</b> with <b>0 leaks</b> across 152 error records, and recovered <b>76.3% (29/38)</b> failed cases with zero baseline regressions.</span>
+                  <span class="lang-zh"><span class="star-badge star-result">结果</span>修复后回归验证耗时从 <b>4–6 小时缩短至约 30 分钟</b>；每日评测连续多日稳定完成 <b>252/252 题且零平台异常</b>（5 个评测集中 <b>3 个结果分达 100%</b>、GoldenSet 达 <b>99.25%</b>、过程分 <b>97.1%–100%</b>）；41 题核心集隔离回归平均耗时降 <b>7.1%</b>（中位降 <b>16.0%</b>），DeepSeek 严格评估器同批对比题通过率提升 <b>21.1 个百分点</b>，抽检 152 条工具报错记录敏感信息 <b>0 泄漏</b>；38 道错题定向回归累计恢复 <b>76.3%（29/38）</b>且核心基准题无退化。</span>
                 </div>
               </div>
             </div>
 
             <div class="exp-subproject">
               <div class="exp-subproject-title">
-                <span class="lang-en">2. Knowledge Base Distillation &amp; Cross-System Integration</span>
-                <span class="lang-zh">2. 知识库蒸馏与火山引擎业务接入</span>
+                <span class="lang-en">2. LLM-Wiki Multi-Source Knowledge Base Construction &amp; Automated Updates</span>
+                <span class="lang-zh">2. 面向火山引擎的类 LLM Wiki 多源知识库构建与持续演进</span>
               </div>
               <div class="star-list">
                 <div class="star-row">
-                  <span class="lang-en"><span class="star-badge star-context">Context</span>After merging business lines with Volcano Engine, the Team Assistant needed to answer product rule inquiries and assist troubleshooting across 100+ repositories and legacy docs, where PMs, Operations, and Technical Operations (TO) frequently relied on R&amp;D to inspect code and databases.</span>
-                  <span class="lang-zh"><span class="star-badge star-context">背景</span>团队业务并入火山引擎后，团队助理需扩展支持火山侧产商品规则答疑与线上排障；但业务知识分散在 100 多个后端代码仓库和历史文档中，产品、运营与技术运营（TO）查规则或排查数据异常时仍需频繁找研发看代码、查库。</span>
+                  <span class="lang-en"><span class="star-badge star-context">Context</span>After integrating with Volcano Engine, product rules, operational processes, and code logic were scattered across 100+ backend repositories and massive Feishu docs. Controlled benchmarks showed the initial R&amp;D-only KB had a <b>0/14</b> citation rate and <b>+46.3%</b> higher latency because all 62 high-frequency business manuals were missing, while rapid integration changes outpaced manual updates.</span>
+                  <span class="lang-zh"><span class="star-badge star-context">背景</span>团队业务并入火山引擎后，产商品规则、客户运营流程与代码逻辑分散在 100 多个后端仓库与海量飞书文档中。初版知识库仅收录研发文档空间，对照评测发现文档引用率为 <b>0/14</b>、平均耗时反增 <b>46.3%</b>，62 份高频业务运营手册全部缺失，且融合期方案高频变更导致人工维护滞后。</span>
                 </div>
                 <div class="star-row">
-                  <span class="lang-en"><span class="star-badge star-action">Actions</span>Following a "code defines facts, docs define semantics" approach, co-built a two-tier knowledge structure (<em>central navigation KB + repo-level subsystem KBs</em>) across <b>103 backend repositories</b> and core docs with automated group-thread knowledge capture; integrated business data query CLIs, log monitoring, and distributed configuration toolchains with dynamic routing, and independently cleaned, annotated, and published a <b>171-case</b> Volcano benchmark suite (119 QA, 29 product rules, 23 data queries).</span>
-                  <span class="lang-zh"><span class="star-badge star-action">动作</span>遵循「代码定事实、文档定业务含义」参与搭建「中央导航知识库 + 子系统代码仓知识库」两层结构，完成火山侧 <b>103 个后端代码仓库</b>与核心文档知识蒸馏及群聊排障自动沉淀；配合打通业务数据查询 CLI、线上日志监控与分布式配置中心动态路由，独立清洗、标注并上线 <b>171 道</b>火山基准评测题（知识问答 119 题、产商品规则 29 题、数据查询 23 题）。</span>
+                  <span class="lang-en"><span class="star-badge star-action">Actions</span>Following a "code defines facts, docs define business meaning" approach, built an automated LLM-Wiki compilation pipeline (raw snapshot ingestion, Agent semantic compilation into structured Wiki pages with bidirectional links, central index, source URLs, revisions, and SHA-256 fingerprints, plus quality and broken-link checks) covering <b>103 backend repositories</b> and core docs (<b>2,300+ managed pages</b>) wired into dynamic routing and data/log/config tools. Compiled <b>128 business manuals</b> and <b>15 Volcano–Feishu integration tech docs</b> across 11 batches (all passing quality checks), built a scheduled incremental pipeline that automatically recompiles and opens MRs 12 hours after source docs stabilize, launched a <b>171-case</b> Volcano benchmark with isolated eval credentials, and audited <b>85,477 files</b> to redact <b>6 classes</b> of plaintext credentials across 60 files.</span>
+                  <span class="lang-zh"><span class="star-badge star-action">动作</span>遵循「代码定事实、文档定业务含义」搭建自动知识编译流水线（拉取原始快照、由 Agent 提炼为带双向链接与全局目录的结构化 Wiki 页面、保留源链接/版本号与 SHA-256 指纹并自动检查质量与失效链接），覆盖 <b>103 个后端代码仓库</b>与核心文档（累计维护 <b>2,300 余篇</b>知识页）并封装为查询 Skill 接入动态路由及业务数据/日志/配置工具；分 11 批补充提炼 <b>128 篇</b>火山业务运营手册与 <b>15 篇</b>融合技术文档，开发源文档停止编辑满 12 小时自动触发重编译与提交 MR 的定时增量流水线；独立上线 <b>171 道</b>火山基准评测题并补齐火山评测账号隔离授权，同时排查全仓 <b>85,477 个文件</b>批量脱敏 <b>6 类</b>存量明文凭证。</span>
                 </div>
                 <div class="star-row">
-                  <span class="lang-en"><span class="star-badge star-result">Results</span>Enabled self-service cross-system rule verification and data/log troubleshooting for PM, Operations, and TO in Feishu groups, establishing a daily evaluation baseline and reducing R&amp;D support load during system integration.</span>
-                  <span class="lang-zh"><span class="star-badge star-result">结果</span>让团队助理平滑承接火山引擎业务线的知识检索、代码定位与线上数据/日志排查需求，支撑产品、运营与 TO 在飞书群内自助核对跨系统规则与排查客户数据异常，减少业务融合期一线研发跨团队答疑与手动捞数的人力消耗。</span>
+                  <span class="lang-en"><span class="star-badge star-result">Results</span>Merged <b>11 automated incremental refresh MRs (syncing 36 updated docs)</b> to keep knowledge synchronized during rapid integration; closing coverage gaps lifted sampled Volcano QA pass rates by <b>~4&times;</b> and established a daily baseline; post-cleanup checks confirmed <b>0 remaining plaintext credentials</b>, enabling self-service cross-system rule lookup and troubleshooting for PM, Operations, and TO.</span>
+                  <span class="lang-zh"><span class="star-badge star-result">结果</span>定时增量更新流水线已稳定自动合入 <b>11 轮更新 MR（同步 36 篇变更文档）</b>；补齐运营与融合文档后火山抽样通过率提升约 <b>4 倍</b>并建立日常评测基线；复查确认仓库内无残留明文凭证，支撑产品、运营与 TO 在飞书群内自助核对跨系统规则并排查数据异常。</span>
                 </div>
               </div>
             </div>
