@@ -64,7 +64,7 @@
 
 \begin{itemize}[leftmargin=0pt,label={}]
   \item \threecol{\textbf{2026.10 -- 2026.12}}{\textbf{后端开发实习生}}{\companylogo{../img/logos/volcengine.png}\textbf{火山引擎}} \\
-  \emph{技术栈：Go, PostgreSQL, Python, Agent Runtime (VeADK / ACP / Codex / MCP), LLM Wiki, OCR / PDF 处理}
+  \emph{技术栈：Go, Python, PostgreSQL, Agent Runtime}
   \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=2pt,topsep=1pt]
     \item \textbf{1. 评测驱动的 Agent 自动修复与工具链优化} \\
     \textbf{[背景]} 业务 Agent 每天要跑 5 套核心评测集（252 题）。之前直接跑在日常测试环境里，晚上发版经常打断长连接，加上裁判模型限流，完成率一度只有 60\% 左右（约 150 题）；而且跑一次全量回归要 4--6 小时，出问题只能靠研发手动翻日志、改代码，维护起来很费劲。 \\
@@ -83,7 +83,7 @@
   \end{itemize}
 
   \item \threecol{\textbf{2026.06 -- 2026.10}}{\textbf{后端开发实习生}}{\companylogo{../img/logos/feishu.png}\textbf{飞书}} \\
-  \emph{技术栈：Go, PostgreSQL, Multica, Agent Runtime (ACP / Codex / MCP)}
+  \emph{技术栈：Go, PostgreSQL, Multica, Agent Runtime}
   \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=2pt,topsep=1pt]
     \item \textbf{1. 基于开源 Multica 二开的研发需求交付系统（Harness）} \\
     \textbf{[背景]} 研发在本地用 Coding Agent 写代码时，上下文都留在个人会话里，换个会话状态就丢了；开源多 Agent 平台 Multica 又只有网页任务看板，缺少各阶段的审批卡点和飞书通知，Agent 在后台跑完或者卡住时，研发和需求提出人没法及时看到并介入。团队为此基于 Multica 做二次开发，搭起从提需求、写方案、写代码到测试验收的完整交付系统。 \\
@@ -97,7 +97,7 @@
   \end{itemize}
 
   \item \threecol{\textbf{2025.12 -- 至今}}{\textbf{科研实习生}}{\companylogo{../img/logos/ruc.png}\textbf{中国人民大学 妙手课题组}} \\
-  \emph{技术栈：Python, PyTorch, LoRA / Post-Training, DeBERTa, RAG, Agent Workflow}
+  \emph{技术栈：Python, PyTorch, Post-Training / Agent}
   \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=2pt,topsep=1pt]
     \item \textbf{1. 妙手（MiaoShou）：基于真实统计计算的经管实证论文生成 Agent} \\
     \textbf{[背景]} 用大模型写经管实证论文时，现有系统大多只靠模型记忆或文本检索拼内容，写出来的回归系数、显著性水平和检验结论看着像那么回事，实际上根本没拿真实数据算过；一到上万字长文，又容易出现上下文超限、前后数字打架和编造参考文献的问题。 \\
@@ -126,13 +126,13 @@
 
 \begin{itemize}[leftmargin=10pt]
   \item \textbf{DearAlpha：面向 WorldQuant Brain 的量化 Alpha 因子挖掘框架} \hfill 2026.04 -- 2026.09 \\
-  \emph{技术栈：Python, WorldQuant Brain API, Optuna TPE, Multi-LLM}（\texttt{huang-zirun/DearAlpha}） \\
+  \emph{技术栈：Python, Optuna, Multi-LLM}（\texttt{huang-zirun/DearAlpha}） \\
   \textbf{[背景]} 在 WorldQuant Brain 挖量化因子时，传统的模板穷举一旦搜索空间变大，很容易撞上平台回测限流，也挖不出新结构；直接让大模型写完整因子又常因为语法报错或缺乏经济学逻辑导致过拟合，需要一套把「大模型出思路」和「代码批量搜索调参」结合起来的自动化工具。 \\
   \textbf{[动作]} 按「AI 生成裸信号、代码枚举验证、人做最终判断」做了 6 种挖掘模式：（1）接入多后端 LLM（OpenRouter / Anthropic / Ollama），按动量、价值、波动率等 10 类经济学主题轮询生成不受固定模板限制的原始因子表达式；（2）把经典挖掘流程做成「一阶时序算子 $\rightarrow$ 二阶截面分组 $\rightarrow$ 三阶交易事件过滤」三级流水线，每阶按 Sharpe 和 Fitness 阈值过滤，同字段只留 Top-N 进入下一阶；针对大字段集设计「先用少量代表性窗口粗筛 Top-K 字段 $\rightarrow$ 再跑完整窗口网格」的两阶段剪枝，并用 Optuna TPE 贝叶斯采样自动精调窗口长度和 Decay 等连续参数；（3）加上基于 \texttt{progress.json} 的断点续跑，提交前自动检查 Sharpe、Fitness、Turnover 和线上相关性（Prod Correlation），按限速批量提交。 \\
   \textbf{[结果]} 两阶段剪枝比全量穷举\textbf{少了约 50\% 的无效回测请求}，把大模型提思路、批量回测调参、断点续跑到质检提交跑成一套本地自动化流程，省去了手工改脚本、盯回测和逐条筛指标的重复活。
 
   \item \textbf{DevFlow Engine：AI 驱动的研发需求交付流程引擎} \hfill 2026.04 -- 2026.05 \\
-  \emph{技术栈：Python, LangGraph, Python AST, Tree-sitter, lark-cli WebSocket}（\texttt{huang-zirun/lark-agent}） \\
+  \emph{技术栈：Python, LangGraph, AST / Tree-sitter}（\texttt{huang-zirun/lark-agent}） \\
   \textbf{[背景]} 用纯自主 Coding Agent 开发复杂需求时，模型不了解代码库结构容易乱改文件、一步错步步错；而飞书群里提的自然语言需求平时要靠人手写 PRD、拆技术方案再去改代码，链路很割裂。为此开发了「固定流水线控流程、专门 Agent 干活、关键节点由人拍板」的需求交付引擎（获 \textbf{2026 飞书 AI 校园挑战赛 AI 新星证书及直通终面奖励}）。 \\
   \textbf{[动作]} （1）基于 LangGraph 把研发流程拆成「需求分析 $\rightarrow$ 方案设计 $\rightarrow$ 代码生成 $\rightarrow$ 测试生成与执行 $\rightarrow$ 代码评审 $\rightarrow$ 交付打包」6 个独立 Agent 阶段；通过 \texttt{lark-cli} WebSocket 长连接监听飞书群消息，自动生成 PRD 文档和交互卡片，并在「方案设计后」和「代码评审后」设了 2 处飞书人工审批卡点（支持 Approve / Reject 和断点恢复）；（2）写代码前先用 Python \texttt{ast} 和 \texttt{tree-sitter}（支持 Python / JS / TS）提取代码库的符号定义、引用关系和调用链，让方案与代码 Agent 先看懂现有结构再动手，并把文件读写范围锁在工作区目录内；代码评审阶段只读不改，发现阻塞性 Bug 就自动把意见退回代码生成节点再修一轮。 \\
   \textbf{[结果]} 跑通了「在飞书群发一条需求消息 $\rightarrow$ 需求澄清、方案审批、写代码跑单测、代码自审修复到产出可直接合并的交付包」的完整流程；靠 AST 索引和两处人工审批卡点，解决了单 Agent 乱改代码和过程不可控的问题。
