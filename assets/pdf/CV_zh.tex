@@ -1,8 +1,8 @@
 \documentclass[10pt,letterpaper]{article}
 
-\usepackage[UTF8,linespread=0.98]{ctex}
+\usepackage[UTF8,linespread=1.22]{ctex}
 \usepackage[T1]{fontenc}
-\usepackage[top=0.40in,bottom=0.40in,left=0.60in,right=0.60in]{geometry}
+\usepackage[top=0.55in,bottom=0.55in,left=0.68in,right=0.68in]{geometry}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{graphicx}
@@ -20,15 +20,15 @@
   {}{0em}
   {}
   [\titlerule]
-\titlespacing*{\section}{0pt}{5pt}{2.5pt}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
 
 % Compact bullet list matching 10pt hanging indent
 \setlist[itemize]{
   leftmargin=10pt,
   label=\textbullet,
-  itemsep=1.2pt,
-  parsep=0.2pt,
-  topsep=0.8pt
+  itemsep=4pt,
+  parsep=1pt,
+  topsep=3pt
 }
 
 \begin{document}
@@ -44,28 +44,28 @@
   天津大学 \textbf{~$\cdot$~} 电子信息硕士在读 \textbf{~$\cdot$~} 更新时间：2026 年 12 月 11 日
 \end{center}
 
-\vspace{-4pt}
+\vspace{2pt}
 
 % ==================== EDUCATION ====================
 \section{教育背景}
 
-\threecol{\textbf{2025.09 -- 至今}}{电子信息}{\textbf{天津大学}} \\
+\threecol{\textbf{2025.09 -- 至今}}{电子信息}{\textbf{天津大学}} \\[2pt]
 英语水平：CET-6 \\
 荣誉：连续两年获天津大学研究生学业奖学金 \\
 研究方向：AI for Software Engineering (AI4SE)、AI for Science (AI4Science)
 
-\vspace{4pt}
+\vspace{9pt}
 
-\threecol{\textbf{2021.09 -- 2025.06}}{机械电子工程}{\textbf{广东工业大学}} \\
+\threecol{\textbf{2021.09 -- 2025.06}}{机械电子工程}{\textbf{广东工业大学}} \\[2pt]
 荣誉：广东工业大学 2025 届优秀毕业生、连续三年获校级优秀奖学金
 
 % ==================== PROFESSIONAL EXPERIENCE ====================
 \section{实习经历}
 
-\begin{itemize}[leftmargin=0pt,label={}]
-  \item \threecol{\textbf{2026.10 -- 2026.12}}{\textbf{后端开发实习生}}{\companylogo{../img/logos/volcengine.png}\textbf{火山引擎}} \\
+\begin{itemize}[leftmargin=0pt,label={},itemsep=10pt]
+  \item \threecol{\textbf{2026.10 -- 2026.12}}{\textbf{后端开发实习生}}{\companylogo{../img/logos/volcengine.png}\textbf{火山引擎}} \\[2pt]
   \emph{技术栈：Go, Python, PostgreSQL, Agent Runtime}
-  \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=2pt,topsep=1pt]
+  \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=6pt,topsep=4pt]
     \item \textbf{1. 评测驱动的 Agent 自动修复与工具链优化} \\
     \textbf{[背景]} 业务 Agent 每天要跑 5 套核心评测集（252 题）。之前直接跑在日常测试环境里，晚上发版经常打断长连接，加上裁判模型限流，完成率一度只有 60\% 左右（约 150 题）；而且跑一次全量回归要 4--6 小时，出问题只能靠研发手动翻日志、改代码，维护起来很费劲。 \\
     \textbf{[动作]} （1）\textbf{搭独立评测环境，跑通自动修复流程}：把每日评测迁到独立测试实例和单独数据库，用文件锁和占用记录让定时评测与自动修复排队跑、互不干扰；只同步白名单里的测试账号，加上到点自动收尾、截止前 30 分钟不再开新重跑的保护，并接入方舟私有评估模型。用 Go + PostgreSQL 做了自动修复流程和管理后台：先用 1M 上下文模型对比今天、昨天和上周三轮日志，把报错归成 10 类常见原因；再在离线沙箱里按「先改 Go 代码和脚本、再改 Skill、最后改提示词」的顺序生成补丁和复现单测；经审批卡片确认（支持写修改意见重新生成）后自动提 Draft MR，并拉起独立实例分两轮快速验证（先复测错题和同类高分题，再跑 41 道核心题）。（2）\textbf{顺着评测日志修工具链和提示词}：针对日志暴露的跨仓漏查、权限逐条重复查、返回报文超过 64 KiB 报错以及报错泄露敏感信息的问题，给 MCP 代码检索加上跨仓搜索并注明数据来源范围；做了批量权限查询和按用户分开的 180 秒本地缓存（支持多字段筛选和两套权限对比）；工具报错时去掉敏感字段并给出纠偏提示，补齐 7 个共享 Skill 的权限查询规范；同时把提示词改成按场景加载、删掉重复指令，普通问答每轮少传约 1.7 万字。 \\
@@ -82,9 +82,9 @@
     \textbf{[结果]} 不用提前规定合同模板，电子版、扫描件和混合 PDF 都能直接跑通自动脱敏并上线，批量输出含金额与不含金额两个版本，既遮住了敏感信息，又保留了合同拿去投标的证明价值；项目作为团队级 Agent 标杆案例在内部技术专场（360+ 人参会）做了实践分享，并推进和投标系统的二期批量对接。
   \end{itemize}
 
-  \item \threecol{\textbf{2026.06 -- 2026.10}}{\textbf{后端开发实习生}}{\companylogo{../img/logos/feishu.png}\textbf{飞书}} \\
+  \item \threecol{\textbf{2026.06 -- 2026.10}}{\textbf{后端开发实习生}}{\companylogo{../img/logos/feishu.png}\textbf{飞书}} \\[2pt]
   \emph{技术栈：Go, PostgreSQL, Multica, Agent Runtime}
-  \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=2pt,topsep=1pt]
+  \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=6pt,topsep=4pt]
     \item \textbf{1. 基于开源 Multica 二开的研发需求交付系统（Harness）} \\
     \textbf{[背景]} 研发在本地用 Coding Agent 写代码时，上下文都留在个人会话里，换个会话状态就丢了；开源多 Agent 平台 Multica 又只有网页任务看板，缺少各阶段的审批卡点和飞书通知，Agent 在后台跑完或者卡住时，研发和需求提出人没法及时看到并介入。团队为此基于 Multica 做二次开发，搭起从提需求、写方案、写代码到测试验收的完整交付系统。 \\
     \textbf{[动作]} 参与「需求主单 $\rightarrow$ 阶段容器（澄清/方案/编码/测试/修复/结项） $\rightarrow$ 阶段内 DAG 节点」后端工作流开发（Go + PostgreSQL），通过带版本的文档快照（Artifact）在不同会话之间接力传递上下文；主要负责\textbf{飞书通知链路和人工审批介入（Human-in-the-loop）环节}（49 次提交），开发工作流状态监听和消息推送服务，实现 Agent 小队（Squad）接单群通知、创建人私聊绑定与验证码发送、群通知同步抄送需求提出人，以及自动提取各阶段产出摘要、生成统一格式的飞书评审卡片，打通独立验收前的人工确认和按阶段打回重做流程。 \\
@@ -96,9 +96,9 @@
     \textbf{[结果]} 核心评测集准确率从 \textbf{51.6\% 提到 97.6\%}，KV 缓存命中率提到 \textbf{80.5\%}，未命中缓存的输入 Token 减少 \textbf{37.0\%--41.7\%}，单题平均耗时缩短 \textbf{10.7\%}（快了约 50 秒），超时卡死减少一半以上；线上日常 \textbf{71\%} 的 Oncall 工单由团队助理直接接手，有效解决率达到 \textbf{95\%}，常见规则咨询和初步排障在产品、运营和 TO 侧就能直接解决，明显减少了研发被打断去查问题的时间。
   \end{itemize}
 
-  \item \threecol{\textbf{2025.12 -- 至今}}{\textbf{科研实习生}}{\companylogo{../img/logos/ruc.png}\textbf{中国人民大学 妙手课题组}} \\
+  \item \threecol{\textbf{2025.12 -- 至今}}{\textbf{科研实习生}}{\companylogo{../img/logos/ruc.png}\textbf{中国人民大学 妙手课题组}} \\[2pt]
   \emph{技术栈：Python, PyTorch, Post-Training / Agent}
-  \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=2pt,topsep=1pt]
+  \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=6pt,topsep=4pt]
     \item \textbf{1. 妙手（MiaoShou）：基于真实统计计算的经管实证论文生成 Agent} \\
     \textbf{[背景]} 用大模型写经管实证论文时，现有系统大多只靠模型记忆或文本检索拼内容，写出来的回归系数、显著性水平和检验结论看着像那么回事，实际上根本没拿真实数据算过；一到上万字长文，又容易出现上下文超限、前后数字打架和编造参考文献的问题。 \\
     \textbf{[动作]} 把早期零散脚本重构成「Planner 大纲规划 + 统计脚本执行 + Agent 分章写作与核查」完整流水线：用户输入一句研究想法后，系统先对接 CSMAR（国泰安企业面板）、CGSS（中国综合社会调查）、PSID 等 \textbf{6 个真实经管与社科数据集}，调用封装好的 \textbf{16+ 种计量经济学方法插件}（面板回归 FE/RE、ARIMA、VAR、GARCH、倾向得分匹配 PSM、断点回归 RDD 等）跑 Python 统计代码，自动做 Hausman 检验、ADF 单位根检验等前置诊断，把算出来的回归表格、统计图和公式存进统一的资产池（Asset Pool）；随后由 Planner 按目标字数动态规划大纲深度，通过 TF-IDF 检索给各章节绑定真实文献引用，再由写作 Agent 带着滚动摘要逐章写正文、通过占位符把资产池里的真实图表插进文中，最后把正文里的每个数字和资产池计算结果逐项核对，不达标的章节自动重写并导出 Word 初稿。 \\
