@@ -6,7 +6,11 @@
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
 \usepackage[hidelinks]{hyperref}
+
+\definecolor{iconcolor}{gray}{0.32}
 \linespread{1.05}
 
 \newcommand{\companylogo}[1]{\raisebox{-0.18\height}{\includegraphics[height=1.05em]{#1}}\hspace{3.5pt}}
@@ -36,13 +40,13 @@
 
 % ==================== HEADER ====================
 \begin{center}
-  {\Huge\scshape Huang Yuchang} \\[5pt]
-  \texttt{huangyuchang@tju.edu.cn}
-  \textbf{~$\cdot$~}
-  \texttt{huang-zirun.github.io}
-  \textbf{~$\cdot$~}
-  \texttt{github.com/huang-zirun} \\
-  Tianjin University \textbf{~$\cdot$~} Master's Student in Electronic Information \textbf{~$\cdot$~} China \textbf{~$\cdot$~} Last Update: December 11, 2026
+  {\Huge\scshape Huang Yuchang} \\[6pt]
+  \small
+  {\color{iconcolor}\faIcon[regular]{envelope}}\hspace{4pt}\href{mailto:huangyuchang@tju.edu.cn}{huangyuchang@tju.edu.cn}%
+  \hspace{1.6em}%
+  {\color{iconcolor}\faIcon{globe}}\hspace{4pt}\href{https://huang-zirun.github.io}{huang-zirun.github.io}%
+  \hspace{1.6em}%
+  {\color{iconcolor}\faIcon{github}}\hspace{4pt}\href{https://github.com/huang-zirun}{github.com/huang-zirun}
 \end{center}
 
 \vspace{-2pt}
@@ -50,14 +54,14 @@
 % ==================== EDUCATION ====================
 \section{Education}
 
-\threecol{\textbf{2025.09 -- Present}}{Electronic Information}{\textbf{Tianjin University}} \\
+\threecol{\textbf{2025.09 -- Present}}{Electronic Information}{\companylogo{../img/logos/tju.png}\textbf{Tianjin University}} \\
 English: CET-6 \\
 Honors: Tianjin University Graduate Academic Scholarship (2$\times$, 2025--2026) \\
 Research Focus: AI for Software Engineering (AI4SE), AI for Science (AI4Science)
 
 \vspace{6pt}
 
-\threecol{\textbf{2021.09 -- 2025.06}}{Mechatronic Engineering}{\textbf{Guangdong University of Technology}} \\
+\threecol{\textbf{2021.09 -- 2025.06}}{Mechatronic Engineering}{\companylogo{../img/logos/gdut.png}\textbf{Guangdong University of Technology}} \\
 Honors: Outstanding Graduate (Class of 2025); University Excellence Scholarship (3$\times$)
 
 % ==================== PROFESSIONAL EXPERIENCE ====================
