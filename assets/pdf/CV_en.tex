@@ -6,6 +6,7 @@
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{graphicx}
+\usepackage{tabularx}
 \usepackage{xcolor}
 \usepackage{fontawesome5}
 \usepackage[hidelinks]{hyperref}
@@ -155,11 +156,13 @@ Honors: Outstanding Graduate (Class of 2025); University Excellence Scholarship 
 % ==================== TECHNICAL SKILLS ====================
 \section{Technical Skills}
 
-\begin{itemize}
-  \item \textbf{Programming Languages}: Go, Python, SQL, MATLAB.
-  \item \textbf{Backend \& Middleware}: Go backend frameworks (Gin, GORM) and FastAPI; PostgreSQL, Redis, and message queues (MQ).
-  \item \textbf{LLM \& Machine Learning}: Agent runtimes and protocols (VeADK / ACP / Codex Runtime / MCP), orchestration frameworks (Eino, LangGraph), Prompt \& Skill engineering, knowledge base construction \& RAG; PyTorch post-training and fine-tuning (LoRA SFT, Reinforcement Learning), and machine learning / statistical modeling algorithms.
-  \item \textbf{Developer Tools \& Environment}: Claude Code, Codex, Antigravity, Git collaborative workflows, and Linux development environment.
-\end{itemize}
+{\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{} >{\bfseries}p{7.8em} X @{}}
+Languages & Go, Python, SQL, MATLAB \\
+Backend & Go (Gin, GORM), Python (FastAPI), PostgreSQL, Redis, Message Queues (MQ) \\
+Agent Systems & VeADK / ACP / Codex Runtime / MCP, Eino, LangGraph, Prompt \& Skill Engineering, RAG \\
+ML \& Training & PyTorch, LLM Post-Training \& Fine-Tuning (LoRA SFT, RL), Machine Learning \& Statistical Modeling \\
+Dev Tools & Claude Code, Codex, Antigravity, Git, Linux \\
+\end{tabularx}}
 
 \end{document}

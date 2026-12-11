@@ -6,6 +6,7 @@
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{graphicx}
+\usepackage{tabularx}
 \usepackage{xcolor}
 \usepackage{fontawesome5}
 \usepackage[hidelinks]{hyperref}
@@ -154,11 +155,13 @@
 % ==================== TECHNICAL SKILLS ====================
 \section{专业技能}
 
-\begin{itemize}
-  \item \textbf{编程语言}：熟悉 Go、Python、SQL、MATLAB。
-  \item \textbf{后端框架与中间件}：熟悉 Go（Gin、GORM）与 Python（FastAPI）后端开发；熟悉 PostgreSQL、Redis 与消息队列（MQ）。
-  \item \textbf{大模型与机器学习}：熟悉 Agent 运行时与工具协议（VeADK / ACP / Codex Runtime / MCP）及编排框架（Eino、LangGraph）；掌握提示词工程、Skill 搭建、知识库构建与 RAG 检索链路；熟悉基于 PyTorch 的模型后训练与微调（LoRA SFT、强化学习 RL）及常用机器学习与统计建模算法。
-  \item \textbf{开发工具与环境}：熟练使用 Claude Code、Codex、Antigravity 等 AI 协同研发工具，熟悉 Git 协作流与 Linux 开发环境。
-\end{itemize}
+{\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{} >{\bfseries}p{6em} X @{}}
+编程语言 & Go、Python、SQL、MATLAB \\
+后端架构 & Go（Gin、GORM）、Python（FastAPI）、PostgreSQL、Redis、消息队列（MQ） \\
+Agent 工程 & VeADK / ACP / Codex Runtime / MCP、Eino、LangGraph、提示词与 Skill、知识库与 RAG \\
+模型训练 & PyTorch、大模型后训练与微调（LoRA SFT、强化学习 RL）、机器学习与统计建模 \\
+研发工具 & Claude Code、Codex、Antigravity、Git、Linux \\
+\end{tabularx}}
 
 \end{document}
