@@ -49,14 +49,14 @@
 % ==================== EDUCATION ====================
 \section{Education}
 
-\threecol{\textbf{2025.09 -- Present}}{Master's Student in Electronic Information}{\textbf{Tianjin University}} \\
+\threecol{\textbf{2025.09 -- Present}}{Electronic Information}{\textbf{Tianjin University}} \\
 English: CET-6 \\
 Honors: Tianjin University Graduate Academic Scholarship (2$\times$, 2025--2026) \\
-Research \& Engineering Focus: AI for Software Engineering (AI4SE), AI for Science (AI4Science)
+Research Focus: AI for Software Engineering (AI4SE), AI for Science (AI4Science)
 
 \vspace{4pt}
 
-\threecol{\textbf{2021.09 -- 2025.06}}{B.Eng. in Mechatronic Engineering}{\textbf{Guangdong University of Technology}} \\
+\threecol{\textbf{2021.09 -- 2025.06}}{Mechatronic Engineering}{\textbf{Guangdong University of Technology}} \\
 Honors: Outstanding Graduate (Class of 2025); University Excellence Scholarship (3$\times$)
 
 % ==================== PROFESSIONAL EXPERIENCE ====================
@@ -121,23 +121,6 @@ Honors: Outstanding Graduate (Class of 2025); University Excellence Scholarship 
   Cross-disciplinary base model LoRA post-training, fact-consistency verification (\texttt{DeBERTa-v3-Large}), and multi-architecture robustness $\cdot$ Targeting \textbf{ACL 2027}
 \end{itemize}
 
-% ==================== PROJECTS ====================
-\section{Selected Projects}
-
-\begin{itemize}[leftmargin=10pt]
-  \item \textbf{DearAlpha: Quantitative Alpha Factor Mining Framework for WorldQuant Brain} \hfill 2026.04 -- 2026.09 \\
-  \emph{Tech Stack: Python, Optuna, Multi-LLM} (\texttt{huang-zirun/DearAlpha}) \\
-  \textbf{[Context]} When mining quantitative factors on WorldQuant Brain, brute-force template enumeration quickly hits API rate limits on large search spaces and cannot discover new structures, whereas asking an LLM to write full alphas directly often leads to syntax errors or overfitted expressions lacking economic grounding. \\
-  \textbf{[Actions]} Built 6 mining modes around an ``AI generates raw signals, code enumerates and verifies, humans make final decisions'' workflow: (1) integrated multi-backend LLMs (OpenRouter / Anthropic / Ollama) rotating across 10 economic themes (momentum, value, volatility, etc.) to propose template-free raw factor expressions; (2) implemented a 3-stage progressive pipeline (\emph{1st-order time-series ops $\rightarrow$ 2nd-order cross-sectional grouping $\rightarrow$ 3rd-order trade-event filtering}) keeping only Top-N expressions per field across Sharpe/Fitness thresholds, designed a two-pass layered pruning strategy (\emph{representative windows to shortlist Top-K fields $\rightarrow$ full window grid}), and used Optuna TPE Bayesian sampling to tune continuous window and decay parameters; (3) added snapshot-based checkpoint resumption (\texttt{progress.json}) and automated pre-submission checks (Sharpe, Fitness, Turnover, and Prod Correlation) for rate-limited batch submission. \\
-  \textbf{[Results]} Two-pass pruning \textbf{cut redundant backtest simulations by $\sim$50\%} compared with full Cartesian enumeration, automating the local loop from LLM hypothesis generation, batch backtesting, and crash recovery to quality-gated submission.
-
-  \item \textbf{DevFlow Engine: AI-Driven Requirement-to-Delivery Workflow Engine} \hfill 2026.04 -- 2026.05 \\
-  \emph{Tech Stack: Python, LangGraph, AST / Tree-sitter} (\texttt{huang-zirun/lark-agent}) \\
-  \textbf{[Context]} Unconstrained single-agent coding often modifies files blindly without understanding repository structure, while natural-language requirements posted in Feishu groups usually require manual PRD writing, technical design, and coding across disconnected tools. Built a ``fixed pipeline controls flow, specialized agents execute, humans approve key checkpoints'' delivery engine (\textbf{2026 Feishu AI Campus Challenge AI Rising Star \& Final Interview Fast-Track}). \\
-  \textbf{[Actions]} (1) Used LangGraph to split delivery into 6 dedicated Agent stages (\emph{intake $\rightarrow$ solution design $\rightarrow$ code generation $\rightarrow$ test generation \& execution $\rightarrow$ code review $\rightarrow$ delivery packaging}); connected \texttt{lark-cli} WebSocket to listen to Feishu group messages, auto-create PRD docs and interactive cards, and enforce 2 human approval checkpoints (after solution design and after code review, supporting Approve/Reject and checkpoint recovery); (2) extracted symbol definitions, references, and call chains via Python \texttt{ast} and \texttt{tree-sitter} (Python / JS / TS) before coding so agents understand existing code structure within workspace-bounded file tools, and added a read-only code review stage that automatically feeds blocking issues back to the coding node for one self-repair pass. \\
-  \textbf{[Results]} Enabled an end-to-end loop where sending a single requirement message in a Feishu group drives requirement clarification, solution approval, coding, unit testing, self-review repair, and merge-ready delivery packaging, preventing blind file edits and keeping complex code changes controllable.
-\end{itemize}
-
 % ==================== COMPETITIONS AND AWARDS ====================
 \section{Honors and Awards}
 
@@ -168,10 +151,10 @@ Honors: Outstanding Graduate (Class of 2025); University Excellence Scholarship 
 \section{Technical Skills}
 
 \begin{itemize}
-  \item \textbf{Programming Languages}: \textbf{Go}, \textbf{Python}, \textbf{SQL}, \textbf{MATLAB}.
-  \item \textbf{Backend \& Middleware}: Go backend frameworks (\textbf{Gin}, \textbf{GORM}) and FastAPI; \textbf{PostgreSQL}, \textbf{Redis}, and message queues (\textbf{MQ}).
-  \item \textbf{LLM \& Machine Learning}: Agent runtimes and protocols (\textbf{VeADK} / ACP / Codex Runtime / MCP), orchestration frameworks (\textbf{Eino}, \textbf{LangGraph}), Prompt \& Skill engineering, knowledge base construction \& \textbf{RAG}; \textbf{PyTorch} post-training and fine-tuning (LoRA SFT, \textbf{Reinforcement Learning}), and machine learning / statistical modeling algorithms.
-  \item \textbf{Developer Tools \& Environment}: \textbf{Claude Code}, \textbf{Codex}, \textbf{Antigravity}, \textbf{Git} collaborative workflows, and \textbf{Linux} development environment.
+  \item \textbf{Programming Languages}: Go, Python, SQL, MATLAB.
+  \item \textbf{Backend \& Middleware}: Go backend frameworks (Gin, GORM) and FastAPI; PostgreSQL, Redis, and message queues (MQ).
+  \item \textbf{LLM \& Machine Learning}: Agent runtimes and protocols (VeADK / ACP / Codex Runtime / MCP), orchestration frameworks (Eino, LangGraph), Prompt \& Skill engineering, knowledge base construction \& RAG; PyTorch post-training and fine-tuning (LoRA SFT, Reinforcement Learning), and machine learning / statistical modeling algorithms.
+  \item \textbf{Developer Tools \& Environment}: Claude Code, Codex, Antigravity, Git collaborative workflows, and Linux development environment.
 \end{itemize}
 
 \end{document}
