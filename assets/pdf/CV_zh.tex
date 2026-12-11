@@ -49,14 +49,14 @@
 % ==================== EDUCATION ====================
 \section{教育背景}
 
-\threecol{\textbf{2025.09 -- 至今}}{电子信息（硕士在读）}{\textbf{天津大学}} \\
+\threecol{\textbf{2025.09 -- 至今}}{电子信息}{\textbf{天津大学}} \\
 英语水平：CET-6 \\
 荣誉：连续两年获天津大学研究生学业奖学金 \\
-研究与工程方向：AI for Software Engineering (AI4SE)、AI for Science (AI4Science)
+研究方向：AI for Software Engineering (AI4SE)、AI for Science (AI4Science)
 
 \vspace{4pt}
 
-\threecol{\textbf{2021.09 -- 2025.06}}{机械电子工程（工学学士）}{\textbf{广东工业大学}} \\
+\threecol{\textbf{2021.09 -- 2025.06}}{机械电子工程}{\textbf{广东工业大学}} \\
 荣誉：广东工业大学 2025 届优秀毕业生、连续三年获校级优秀奖学金
 
 % ==================== PROFESSIONAL EXPERIENCE ====================
@@ -121,23 +121,6 @@
   面向跨学科定量学术文本的基座模型 LoRA 后训练、事实一致性核查（\texttt{DeBERTa-v3-Large}）与多架构判别鲁棒性研究 $\cdot$ 目标投稿 \textbf{ACL 2027}
 \end{itemize}
 
-% ==================== PROJECTS ====================
-\section{项目经历}
-
-\begin{itemize}[leftmargin=10pt]
-  \item \textbf{DearAlpha：面向 WorldQuant Brain 的量化 Alpha 因子挖掘框架} \hfill 2026.04 -- 2026.09 \\
-  \emph{技术栈：Python, Optuna, Multi-LLM}（\texttt{huang-zirun/DearAlpha}） \\
-  \textbf{[背景]} 在 WorldQuant Brain 挖量化因子时，传统的模板穷举一旦搜索空间变大，很容易撞上平台回测限流，也挖不出新结构；直接让大模型写完整因子又常因为语法报错或缺乏经济学逻辑导致过拟合，需要一套把「大模型出思路」和「代码批量搜索调参」结合起来的自动化工具。 \\
-  \textbf{[动作]} 按「AI 生成裸信号、代码枚举验证、人做最终判断」做了 6 种挖掘模式：（1）接入多后端 LLM（OpenRouter / Anthropic / Ollama），按动量、价值、波动率等 10 类经济学主题轮询生成不受固定模板限制的原始因子表达式；（2）把经典挖掘流程做成「一阶时序算子 $\rightarrow$ 二阶截面分组 $\rightarrow$ 三阶交易事件过滤」三级流水线，每阶按 Sharpe 和 Fitness 阈值过滤，同字段只留 Top-N 进入下一阶；针对大字段集设计「先用少量代表性窗口粗筛 Top-K 字段 $\rightarrow$ 再跑完整窗口网格」的两阶段剪枝，并用 Optuna TPE 贝叶斯采样自动精调窗口长度和 Decay 等连续参数；（3）加上基于 \texttt{progress.json} 的断点续跑，提交前自动检查 Sharpe、Fitness、Turnover 和线上相关性（Prod Correlation），按限速批量提交。 \\
-  \textbf{[结果]} 两阶段剪枝比全量穷举\textbf{少了约 50\% 的无效回测请求}，把大模型提思路、批量回测调参、断点续跑到质检提交跑成一套本地自动化流程，省去了手工改脚本、盯回测和逐条筛指标的重复活。
-
-  \item \textbf{DevFlow Engine：AI 驱动的研发需求交付流程引擎} \hfill 2026.04 -- 2026.05 \\
-  \emph{技术栈：Python, LangGraph, AST / Tree-sitter}（\texttt{huang-zirun/lark-agent}） \\
-  \textbf{[背景]} 用纯自主 Coding Agent 开发复杂需求时，模型不了解代码库结构容易乱改文件、一步错步步错；而飞书群里提的自然语言需求平时要靠人手写 PRD、拆技术方案再去改代码，链路很割裂。为此开发了「固定流水线控流程、专门 Agent 干活、关键节点由人拍板」的需求交付引擎（获 \textbf{2026 飞书 AI 校园挑战赛 AI 新星证书及直通终面奖励}）。 \\
-  \textbf{[动作]} （1）基于 LangGraph 把研发流程拆成「需求分析 $\rightarrow$ 方案设计 $\rightarrow$ 代码生成 $\rightarrow$ 测试生成与执行 $\rightarrow$ 代码评审 $\rightarrow$ 交付打包」6 个独立 Agent 阶段；通过 \texttt{lark-cli} WebSocket 长连接监听飞书群消息，自动生成 PRD 文档和交互卡片，并在「方案设计后」和「代码评审后」设了 2 处飞书人工审批卡点（支持 Approve / Reject 和断点恢复）；（2）写代码前先用 Python \texttt{ast} 和 \texttt{tree-sitter}（支持 Python / JS / TS）提取代码库的符号定义、引用关系和调用链，让方案与代码 Agent 先看懂现有结构再动手，并把文件读写范围锁在工作区目录内；代码评审阶段只读不改，发现阻塞性 Bug 就自动把意见退回代码生成节点再修一轮。 \\
-  \textbf{[结果]} 跑通了「在飞书群发一条需求消息 $\rightarrow$ 需求澄清、方案审批、写代码跑单测、代码自审修复到产出可直接合并的交付包」的完整流程；靠 AST 索引和两处人工审批卡点，解决了单 Agent 乱改代码和过程不可控的问题。
-\end{itemize}
-
 % ==================== COMPETITIONS AND AWARDS ====================
 \section{竞赛获奖}
 
@@ -168,10 +151,10 @@
 \section{专业技能}
 
 \begin{itemize}
-  \item \textbf{编程语言}：熟悉 \textbf{Go}、\textbf{Python}、\textbf{SQL}、\textbf{MATLAB}。
-  \item \textbf{后端框架与中间件}：熟悉 Go（\textbf{Gin}、\textbf{GORM}）与 Python（FastAPI）后端开发；熟悉 \textbf{PostgreSQL}、\textbf{Redis} 与消息队列（\textbf{MQ}）。
-  \item \textbf{大模型与机器学习}：熟悉 Agent 运行时与工具协议（\textbf{VeADK} / ACP / Codex Runtime / MCP）及编排框架（\textbf{Eino}、\textbf{LangGraph}）；掌握提示词工程、Skill 搭建、知识库构建与 \textbf{RAG} 检索链路；熟悉基于 \textbf{PyTorch} 的模型后训练与微调（LoRA SFT、\textbf{强化学习 RL}）及常用机器学习与统计建模算法。
-  \item \textbf{开发工具与环境}：熟练使用 \textbf{Claude Code}、\textbf{Codex}、\textbf{Antigravity} 等 AI 协同研发工具，熟悉 \textbf{Git} 协作流与 \textbf{Linux} 开发环境。
+  \item \textbf{编程语言}：熟悉 Go、Python、SQL、MATLAB。
+  \item \textbf{后端框架与中间件}：熟悉 Go（Gin、GORM）与 Python（FastAPI）后端开发；熟悉 PostgreSQL、Redis 与消息队列（MQ）。
+  \item \textbf{大模型与机器学习}：熟悉 Agent 运行时与工具协议（VeADK / ACP / Codex Runtime / MCP）及编排框架（Eino、LangGraph）；掌握提示词工程、Skill 搭建、知识库构建与 RAG 检索链路；熟悉基于 PyTorch 的模型后训练与微调（LoRA SFT、强化学习 RL）及常用机器学习与统计建模算法。
+  \item \textbf{开发工具与环境}：熟练使用 Claude Code、Codex、Antigravity 等 AI 协同研发工具，熟悉 Git 协作流与 Linux 开发环境。
 \end{itemize}
 
 \end{document}
