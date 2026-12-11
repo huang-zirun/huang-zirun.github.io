@@ -76,48 +76,70 @@ nav_order: 1
             <span class="tech-tag">Go</span>
             <span class="tech-tag">PostgreSQL</span>
             <span class="tech-tag">Python</span>
-            <span class="tech-tag">Agent Runtime (ACP / Codex / MCP)</span>
-            <span class="tech-tag">LLM Wiki / Skill</span>
+            <span class="tech-tag">Agent Runtime (VeADK / ACP / Codex / MCP)</span>
+            <span class="tech-tag">LLM Wiki</span>
+            <span class="tech-tag">OCR / PDF</span>
           </div>
           <div class="exp-projects-group">
             <div class="exp-subproject">
               <div class="exp-subproject-title">
-                <span class="lang-en">1. Eval-Driven Agent Self-Iteration &amp; Toolchain Optimization</span>
-                <span class="lang-zh">1. 评测驱动的 Agent 自迭代修复与工程调优</span>
+                <span class="lang-en">1. Eval-Driven Agent Auto-Repair &amp; Toolchain Optimization</span>
+                <span class="lang-zh">1. 评测驱动的 Agent 自动修复与工具链优化</span>
               </div>
               <div class="star-list">
                 <div class="star-row">
-                  <span class="lang-en"><span class="star-badge star-context">Context</span>Running the daily 5-suite benchmark (252 cases) on the shared Staging environment suffered from nightly deployment interrupts and judge model rate limits (~60% completion), while full regression took 4–6 hours and required manual log debugging and code patching.</span>
-                  <span class="lang-zh"><span class="star-badge star-context">背景</span>团队助理每日 5 个核心评测集（252 题）此前直接跑在日常测试环境上，夜间频繁发版和裁判模型限流导致完成率一度只有约 60%（约 150 题）；同时全量回归耗时 4–6 小时，题目掉分或报错后全靠研发手动翻日志改代码。</span>
+                  <span class="lang-en"><span class="star-badge star-context">Context</span>Running the daily 5-suite benchmark (252 cases) for production business agents on the shared Staging environment suffered from nightly deployment interrupts and judge model rate limits (~60% completion), while full regression took 4–6 hours and required manual log debugging and code patching.</span>
+                  <span class="lang-zh"><span class="star-badge star-context">背景</span>业务 Agent 每天要跑 5 套核心评测集（252 题）。之前直接跑在日常测试环境里，晚上发版经常打断长连接，加上裁判模型限流，完成率一度只有 60% 左右（约 150 题）；而且跑一次全量回归要 4–6 小时，出问题只能靠研发手动翻日志、改代码。</span>
                 </div>
                 <div class="star-row">
-                  <span class="lang-en"><span class="star-badge star-action">Actions</span>Migrated daily benchmarks to an isolated candidate instance and database with file-lock/lease queuing, whitelisted credential sync, deadline auto-termination with a 30-minute retry cutoff, and private Ark judge model integration. Built the Go + PostgreSQL auto-repair loop (1M-context 3-run trace diff across 10 common causes, offline sandbox patching and reproduction tests prioritizing Go code/scripts over Skills and Prompts, interactive Feishu approval cards with feedback regeneration before Draft MR creation, and two-stage fast replay on failed/related high-scoring cases plus 41 core cases) and admin console. Guided by regression traces, added cross-repo MCP search with explicit data-source boundaries, batch permission lookup with per-user 180s caching, redacted tool-error guidance across 7 shared Skills, and conditional prompt loading cutting ~17k default per-turn characters.</span>
-                  <span class="lang-zh"><span class="star-badge star-action">动作</span>将每日评测迁至独立候选测试实例和隔离数据库，通过文件锁与占用记录实现定时评测与自迭代任务排队执行，补齐白名单凭据同步、到点自动结束与截止前 30 分钟停开失败重跑，并接入方舟私有评估模型。基于 Go 和 PostgreSQL 搭建自动修复闭环与管理后台（1M 上下文对比三轮日志归类 10 种常见错误原因，离线沙箱按 Go 代码/脚本 &gt; Skill &gt; 提示词顺序生成补丁与复现单测，飞书审批卡片支持直接确认或意见重写后再建 Draft MR，独立候选实例两轮快速验证）；结合评测轨迹为 MCP 检索补齐跨仓搜索与数据来源标记，开发批量权限查询与按用户隔离的 180 秒本地缓存、脱敏报错纠偏指引，并按需裁剪提示词使每轮默认加载再减少约 1.7 万字符。</span>
+                  <span class="lang-en"><span class="star-badge star-action">Actions</span>Moved daily benchmarks to an isolated candidate instance and dedicated database with file-lock/lease queuing, whitelisted credential sync, deadline auto-termination with a 30-minute retry cutoff, and private Ark judge model integration. Built the Go + PostgreSQL auto-repair workflow and admin console (1M-context 3-run log diff across 10 common causes, offline sandbox patching and reproduction tests prioritizing Go code/scripts over Skills and Prompts, approval cards with feedback regeneration before opening a Draft MR, and two-stage fast replay on failed/related high-scoring cases plus 41 core cases). Guided by regression traces, added cross-repo MCP search with explicit data-source boundaries, batch permission lookup with per-user 180s caching, redacted error-recovery hints across 7 shared Skills, and conditional prompt loading cutting ~17k default per-turn characters.</span>
+                  <span class="lang-zh"><span class="star-badge star-action">动作</span>把每日评测迁到独立测试实例和单独数据库，用文件锁和占用记录让定时评测与自动修复排队跑、互不干扰，补齐白名单测试账号、到点自动收尾与截止前 30 分钟停开重跑，并接入方舟私有评估模型。用 Go + PostgreSQL 做了自动修复流程和管理后台（1M 上下文对比三轮日志归类 10 类常见原因，离线沙箱按 Go 代码/脚本 &gt; Skill &gt; 提示词顺序生成补丁和复现单测，审批卡片确认或写意见重写后再提 Draft MR，独立实例分两轮快速验证）；顺着评测日志给 MCP 检索补上跨仓搜索和数据来源范围标记，做了批量权限查询与按用户分开的 180 秒本地缓存、报错脱敏纠偏提示，并把提示词改成按场景加载，普通问答每轮少传约 1.7 万字。</span>
                 </div>
                 <div class="star-row">
-                  <span class="lang-en"><span class="star-badge star-result">Results</span>Reduced post-fix regression from <b>4–6 hours to ~30 minutes</b> and stabilized daily runs to consecutive <b>252/252 completions with zero platform errors</b> (<b>100%</b> outcome scores on 3 of 5 suites, <b>99.25%</b> on GoldenSet, <b>97.1%–100%</b> process scores). Cut 41-case average latency by <b>7.1%</b> (median <b>-16.0%</b>), lifted strict DeepSeek judge pass rate by <b>+21.1 pp</b> with <b>0 leaks</b> across 152 error records, and recovered <b>76.3% (29/38)</b> failed cases with zero baseline regressions.</span>
-                  <span class="lang-zh"><span class="star-badge star-result">结果</span>修复后回归验证耗时从 <b>4–6 小时缩短至约 30 分钟</b>；每日评测连续多日稳定完成 <b>252/252 题且零平台异常</b>（5 个评测集中 <b>3 个结果分达 100%</b>、GoldenSet 达 <b>99.25%</b>、过程分 <b>97.1%–100%</b>）；41 题核心集隔离回归平均耗时降 <b>7.1%</b>（中位降 <b>16.0%</b>），DeepSeek 严格评估器同批对比题通过率提升 <b>21.1 个百分点</b>，抽检 152 条工具报错记录敏感信息 <b>0 泄漏</b>；38 道错题定向回归累计恢复 <b>76.3%（29/38）</b>且核心基准题无退化。</span>
+                  <span class="lang-en"><span class="star-badge star-result">Results</span>Reduced post-fix regression from <b>4–6 hours to ~30 minutes</b> and stabilized daily runs to consecutive <b>252/252 completions without platform errors</b> (<b>100%</b> outcome scores on 3 of 5 suites, <b>99.25%</b> on GoldenSet, <b>97.1%–100%</b> process scores). Cut 41-case average latency by <b>7.1%</b> (median <b>-16.0%</b>), lifted DeepSeek automated judge pass rate by <b>+21.1 pp</b> with <b>no sensitive leaks</b> across 152 error records, and recovered <b>76.3% (29/38)</b> failed cases without degrading baseline cases.</span>
+                  <span class="lang-zh"><span class="star-badge star-result">结果</span>修复后的回归验证从 <b>4–6 小时缩到约 30 分钟</b>；每日评测连续多日稳定跑完 <b>252/252 题，没有出现平台异常</b>（5 套评测集里 <b>3 套拿到 100% 结果分</b>，GoldenSet 达到 <b>99.25%</b>，过程分保持在 <b>97.1%–100%</b>）；41 题核心集平均耗时降 <b>7.1%</b>（中位降 <b>16.0%</b>），同一批对比题在 DeepSeek 自动判卷下的通过率提升 <b>21.1 个百分点</b>，抽检 152 条工具报错记录<b>均未泄露敏感信息</b>；38 道错题定向回归修回 <b>76.3%（29/38）</b>，核心基准题没有掉分。</span>
                 </div>
               </div>
             </div>
 
             <div class="exp-subproject">
               <div class="exp-subproject-title">
-                <span class="lang-en">2. LLM-Wiki Multi-Source Knowledge Base Construction &amp; Automated Updates</span>
-                <span class="lang-zh">2. 面向火山引擎的类 LLM Wiki 多源知识库构建与持续演进</span>
+                <span class="lang-en">2. Volcano Engine Multi-Source Knowledge Base Construction &amp; Automated Updates</span>
+                <span class="lang-zh">2. 火山引擎业务知识库建设与自动更新</span>
               </div>
               <div class="star-list">
                 <div class="star-row">
-                  <span class="lang-en"><span class="star-badge star-context">Context</span>After integrating with Volcano Engine, product rules, operational processes, and code logic were scattered across 100+ backend repositories and massive Feishu docs. Controlled benchmarks showed the initial R&amp;D-only KB had a <b>0/14</b> citation rate and <b>+46.3%</b> higher latency because all 62 high-frequency business manuals were missing, while rapid integration changes outpaced manual updates.</span>
-                  <span class="lang-zh"><span class="star-badge star-context">背景</span>团队业务并入火山引擎后，产商品规则、客户运营流程与代码逻辑分散在 100 多个后端仓库与海量飞书文档中。初版知识库仅收录研发文档空间，对照评测发现文档引用率为 <b>0/14</b>、平均耗时反增 <b>46.3%</b>，62 份高频业务运营手册全部缺失，且融合期方案高频变更导致人工维护滞后。</span>
+                  <span class="lang-en"><span class="star-badge star-context">Context</span>Product rules, operational workflows, and code logic across Volcano Engine's B2B domains (C360, opportunity/quote, contract/bidding, partner management) were scattered across 100+ backend repositories and massive documents. Controlled benchmarks showed the initial R&amp;D-only KB had a <b>0/14</b> citation rate and <b>+46.3%</b> higher latency because all 62 high-frequency operational manuals were missing, while frequent rule updates outpaced manual maintenance.</span>
+                  <span class="lang-zh"><span class="star-badge star-context">背景</span>火山引擎 C360、商机报价、合同投标、伙伴管理等业务的规则和代码逻辑分散在 100 多个后端仓库和大量文档里。第一版知识库只收了研发文档，对照评测时引用率只有 <b>0/14</b>、平均耗时反增 <b>46.3%</b>，62 份高频运营手册全都没收进去；加上业务规则改得勤，靠人手动维护根本跟不上。</span>
                 </div>
                 <div class="star-row">
-                  <span class="lang-en"><span class="star-badge star-action">Actions</span>Following a "code defines facts, docs define business meaning" approach, built an automated LLM-Wiki compilation pipeline (raw snapshot ingestion, Agent semantic compilation into structured Wiki pages with bidirectional links, central index, source URLs, revisions, and SHA-256 fingerprints, plus quality and broken-link checks) covering <b>103 backend repositories</b> and core docs (<b>2,300+ managed pages</b>) wired into dynamic routing and data/log/config tools. Compiled <b>128 business manuals</b> and <b>15 Volcano–Feishu integration tech docs</b> across 11 batches (all passing quality checks), built a scheduled incremental pipeline that automatically recompiles and opens MRs 12 hours after source docs stabilize, launched a <b>171-case</b> Volcano benchmark with isolated eval credentials, and audited <b>85,477 files</b> to redact <b>6 classes</b> of plaintext credentials across 60 files.</span>
-                  <span class="lang-zh"><span class="star-badge star-action">动作</span>遵循「代码定事实、文档定业务含义」搭建自动知识编译流水线（拉取原始快照、由 Agent 提炼为带双向链接与全局目录的结构化 Wiki 页面、保留源链接/版本号与 SHA-256 指纹并自动检查质量与失效链接），覆盖 <b>103 个后端代码仓库</b>与核心文档（累计维护 <b>2,300 余篇</b>知识页）并封装为查询 Skill 接入动态路由及业务数据/日志/配置工具；分 11 批补充提炼 <b>128 篇</b>火山业务运营手册与 <b>15 篇</b>融合技术文档，开发源文档停止编辑满 12 小时自动触发重编译与提交 MR 的定时增量流水线；独立上线 <b>171 道</b>火山基准评测题并补齐火山评测账号隔离授权，同时排查全仓 <b>85,477 个文件</b>批量脱敏 <b>6 类</b>存量明文凭证。</span>
+                  <span class="lang-en"><span class="star-badge star-action">Actions</span>Following a "code defines facts, docs define business meaning" approach, built an automated LLM-Wiki compilation pipeline (raw snapshot ingestion, Agent compilation into structured Wiki pages with bidirectional links, central index, source URLs, revisions, and SHA-256 fingerprints, plus quality and broken-link checks) covering <b>103 backend repositories</b> and core docs (<b>2,300+ managed pages</b>) wired into dynamic routing and data/log/config tools. Compiled <b>128 business manuals</b> and <b>15 cross-system technical docs</b> across 11 batches (all passing quality checks), built a scheduled version-diffing pipeline that automatically recompiles and opens MRs 12 hours after source docs stabilize, launched a <b>171-case</b> Volcano benchmark with isolated eval credentials, and audited <b>85,477 files</b> to redact <b>6 classes</b> of plaintext credentials across 60 files.</span>
+                  <span class="lang-zh"><span class="star-badge star-action">动作</span>按「代码定事实、文档定业务含义」的思路搭起自动知识整理流水线（拉取代码和文档快照，用 Agent 整理成带双向链接、全局目录、原文链接、版本号和 SHA-256 指纹的 Wiki 知识页，并自动检查质量和失效链接），一共覆盖 <b>103 个后端仓库</b>和核心文档（累计维护 <b>2,300 多篇</b>页面），封装成独立查询 Skill 接入动态路由及业务数据、日志和配置查询工具；顺着评测缺口分 11 批补齐 <b>128 篇</b>高频运营手册和 <b>15 篇</b>跨系统技术文档，做了原文档超过 12 小时未修改即自动重整理并提 MR 的定时更新任务；独立上线 <b>171 道</b>火山业务基准题并配好独立评测权限，同时扫描全仓 <b>85,477 个文件</b>批量清理 <b>6 类</b>明文凭证。</span>
                 </div>
                 <div class="star-row">
-                  <span class="lang-en"><span class="star-badge star-result">Results</span>Merged <b>11 automated incremental refresh MRs (syncing 36 updated docs)</b> to keep knowledge synchronized during rapid integration; closing coverage gaps lifted sampled Volcano QA pass rates by <b>~4&times;</b> and established a daily baseline; post-cleanup checks confirmed <b>0 remaining plaintext credentials</b>, enabling self-service cross-system rule lookup and troubleshooting for PM, Operations, and TO.</span>
-                  <span class="lang-zh"><span class="star-badge star-result">结果</span>定时增量更新流水线已稳定自动合入 <b>11 轮更新 MR（同步 36 篇变更文档）</b>；补齐运营与融合文档后火山抽样通过率提升约 <b>4 倍</b>并建立日常评测基线；复查确认仓库内无残留明文凭证，支撑产品、运营与 TO 在飞书群内自助核对跨系统规则并排查数据异常。</span>
+                  <span class="lang-en"><span class="star-badge star-result">Results</span>Merged <b>11 automated refresh MRs (syncing 36 updated docs)</b> to keep knowledge current amid frequent rule changes; closing operational gaps lifted sampled Volcano QA pass rates by <b>~4&times;</b> and established a daily baseline; post-cleanup checks confirmed no remaining plaintext credentials, enabling self-service cross-system rule lookup and troubleshooting for PM, Operations, and TO.</span>
+                  <span class="lang-zh"><span class="star-badge star-result">结果</span>定时更新任务已自动合入 <b>11 轮更新 MR（同步 36 篇变更文档）</b>，解决了规则频繁变动下知识过时的问题；补齐运营文档后，火山抽样问答通过率提升约 <b>4 倍</b>，建立起日常评测基线；复查确认仓库里不再有明文凭证残留，产品、运营和 TO 可以直接自助查跨系统规则、排查数据异常。</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="exp-subproject">
+              <div class="exp-subproject-title">
+                <span class="lang-en">3. Intelligent Contract Redaction Agent for Bidding Scenarios</span>
+                <span class="lang-zh">3. 投标合同智能脱敏 Agent</span>
+              </div>
+              <div class="star-list">
+                <div class="star-row">
+                  <span class="lang-en"><span class="star-badge star-context">Context</span>Bidding workflows require submitting historical contracts as proof of delivery while redacting sensitive accounts, contacts, unit/line-item prices, quantities, and designated clauses (<b>4 categories, 51 rules</b>: 17 must-keep items, 32 must-redact items, dual-version total-amount rules, and trailing page-deletion rules). Operations handles 1–2 batches of <b>100–200 contracts</b> per month, yet naive LLM bounding-box approaches struggle with blurry scans, headerless cross-page tables, total vs. subtotal confusion, seal occlusion, and residual selectable text layers.</span>
+                  <span class="lang-zh"><span class="star-badge star-context">背景</span>投标时经常要拿历史合同证明项目经验，需要保留主体、服务内容、技术规格和签署页，同时把账号、联系方式、单价和明细金额、采购数量以及指定条款用黑框遮掉（一共 <b>4 大类、51 条规则</b>：17 项必留、32 项必遮、含金额/不含金额双版本规则，以及末尾删页规则）。业务每月集中处理 1–2 批、每批 <b>100–200 份</b>合同，人工逐页打码又慢又没法并行；直接让大模型画框则容易在扫描件、跨页续表、总价明细区分、签章保护和 PDF 底层文字残留上出事故。</span>
+                </div>
+                <div class="star-row">
+                  <span class="lang-en"><span class="star-badge star-action">Actions</span>Evaluated three routes in parallel (multi-pass multimodal detection, structured ID compilation, and original-image understanding + OCR calibration), shipping the fastest-converging third route—code and OCR extract per-page text, table bounds, and continued-table headers; models classify clauses, decide page deletions, and separate contract totals from line-item prices (dual versions); code calibrates character-level boxes around protected seals/headers and strips underlying text and pixels. Deployed a <b>VeADK outer Agent + Skill + fixed Python kernel</b> on TCE async queues to bypass the <b>30-minute</b> online timeout, integrated with downstream bidding queues/callbacks (manual, batch-import, and disclosure-approval triggers with dual-version ZIP packaging), and built a three-panel visual diff evaluator (original, human reference, system output) to track missed/over-redactions, box drift, page deletions, and text leakage.</span>
+                  <span class="lang-zh"><span class="star-badge star-action">动作</span>并行对比三条路线（纯多模态反复检测、结构化 ID 映射、原图理解 + OCR 校准），选定收敛最快的第三条上线——代码与 OCR 提取每页文字、表格边界和续表表头，模型结合原图做条款分类、删页判断和金额识别（严格区分合同总价与行小计/单价，输出含金额与不含金额双版本），代码再按字符位置、表格边界和签章保护区精确微调黑框并彻底擦除底层文字与像素。采用 <b>VeADK 外层 Agent + Skill + 固定 Python 内核</b>部署到 TCE 异步任务队列，绕开普通在线服务 <b>30 分钟超时限制</b>，对接业务侧异步队列与回调（支持手动、批量导入和披露审批三种入口，每份文件单独跑并打包双版本 ZIP），同时搭建「原件—人工版—系统版」三图并排对比评测工具辅助按规则逐类排查修复。</span>
+                </div>
+                <div class="star-row">
+                  <span class="lang-en"><span class="star-badge star-result">Results</span>Shipped template-free automated redaction across native, scanned, and hybrid PDFs with dual-version outputs, balancing strict sensitive-data compliance with bidding proof value; presented as a flagship team-level Agent case study at an internal engineering showcase (<b>360+ attendees</b>) and advanced Phase-2 batch integration with the bidding platform.</span>
+                  <span class="lang-zh"><span class="star-badge star-result">结果</span>不用提前规定合同模板，电子版、扫描件和混合 PDF 都能直接跑通自动脱敏并上线，批量输出含金额与不含金额两个版本，既遮住了敏感信息，又保留了合同拿去投标的证明价值；项目作为团队级 Agent 标杆案例在内部技术专场（<b>360+ 人参会</b>）做了实践分享，并推进和投标系统的二期批量对接。</span>
                 </div>
               </div>
             </div>
@@ -267,20 +289,20 @@ nav_order: 1
             <div class="exp-subproject">
               <div class="exp-subproject-title">
                 <span class="lang-en">1. MiaoShou Framework: Execution-Grounded Empirical Paper Generation Agent</span>
-                <span class="lang-zh">1. 妙手（MiaoShou Framework）—— 基于统计计算证据的经管实证论文生成 Agent</span>
+                <span class="lang-zh">1. 妙手（MiaoShou）：基于真实统计计算的经管实证论文生成 Agent</span>
               </div>
               <div class="star-list">
                 <div class="star-row">
                   <span class="lang-en"><span class="star-badge star-context">Context</span>Existing LLM writing systems generate economics and management empirical papers from parametric memory or surface text retrieval, producing regression coefficients and test conclusions without actual statistical computation, while suffering from context overflow, numerical inconsistency, and fabricated citations in 10k+ word drafts.</span>
-                  <span class="lang-zh"><span class="star-badge star-context">背景</span>通用大模型写经管实证论文时大多依赖参数记忆或表面文本检索，写出的回归系数、显著性水平和检验结论未经真实数据计算；同时在生成上万字长文时容易出现上下文窗口溢出、前后文数值不一致及编造参考文献的问题。</span>
+                  <span class="lang-zh"><span class="star-badge star-context">背景</span>用大模型写经管实证论文时，现有系统大多只靠模型记忆或文本检索拼内容，写出来的回归系数、显著性水平和检验结论根本没拿真实数据算过；一到上万字长文，又容易出现上下文超限、前后数字打架和编造参考文献的问题。</span>
                 </div>
                 <div class="star-row">
                   <span class="lang-en"><span class="star-badge star-action">Actions</span>Refactored prototype scripts into a <em>Planner outline planning + statistical code execution + Agent chapter drafting &amp; verification</em> pipeline. Connected <b>6 real economics and social science datasets</b> (CSMAR, CGSS, PSID, etc.) and <b>16+ econometric method plugins</b> (panel regression FE/RE, ARIMA, VAR, GARCH, PSM, RDD, etc.) to execute Python statistical code and diagnostic tests (Hausman, ADF), storing tables, figures, and formulas in a unified Asset Pool; paired with dynamic outline planning, TF-IDF reference binding, rolling memory drafting, placeholder asset injection, and numerical fact-checking.</span>
-                  <span class="lang-zh"><span class="star-badge star-action">动作</span>将早期零散脚本重构为「Planner 大纲规划 + 统计脚本执行 + Agent 分章写作与核查」完整流水线；对接 CSMAR、CGSS、PSID 等 <b>6 个真实经管与社科数据集</b>，调用封装好的 <b>16+ 种计量经济学方法插件</b>（面板回归 FE/RE、ARIMA、VAR、GARCH、PSM、RDD 等）执行 Python 统计检验（Hausman 检验、ADF 单位根检验等）并将回归表、统计图与公式存入统一资产池（Asset Pool），结合动态大纲规划、TF-IDF 真实文献绑定、滚动摘要记忆写作、占位符图表注入与数值回溯核对生成完整论文。</span>
+                  <span class="lang-zh"><span class="star-badge star-action">动作</span>把早期零散脚本重构成「Planner 大纲规划 + 统计脚本执行 + Agent 分章写作与核查」完整流水线；对接 CSMAR、CGSS、PSID 等 <b>6 个真实经管与社科数据集</b>，调用封装好的 <b>16+ 种计量经济学方法插件</b>（面板回归 FE/RE、ARIMA、VAR、GARCH、PSM、RDD 等）跑 Python 统计检验（Hausman 检验、ADF 单位根检验等）并把回归表、统计图和公式存进统一资产池（Asset Pool），结合动态大纲规划、TF-IDF 真实文献绑定、滚动摘要写作、占位符插图和数值逐项核对生成完整论文初稿。</span>
                 </div>
                 <div class="star-row">
                   <span class="lang-en"><span class="star-badge star-result">Results</span>Automated the end-to-end flow from a single research intent to an empirical paper draft with real regression tables and verified citations in <b>~5 minutes</b>; submitted a manuscript as <b>Second Author (advisor as First Author)</b> to <b><em>SCIENCE CHINA Information Sciences</em> (SCIS, Under Review)</b> and won <b>Second Prize at the 2026 Global AI Innovation, Governance, and Safety Competition</b>.</span>
-                  <span class="lang-zh"><span class="star-badge star-result">结果</span>实现从「输入一句研究意图」到「<b>约 5 分钟内</b>跑完实证检验、输出带真实回归图表与规范引文的完整论文初稿」的自动化流程；相关成果以<b>第二作者（导师一作）</b>投稿至 <b>SCI 期刊 <em>SCIENCE CHINA Information Sciences</em>（SCIS，在审）</b>，并获 <b>2026 全球人工智能创新·治理·安全大赛二等奖</b>。</span>
+                  <span class="lang-zh"><span class="star-badge star-result">结果</span>跑通了「输入一句研究想法 → <b>约 5 分钟内</b>跑完实证检验、输出带真实回归图表和规范引文的完整论文初稿」的自动流程；相关成果以<b>第二作者（导师一作）</b>投稿至 <b>SCI 期刊 <em>SCIENCE CHINA Information Sciences</em>（SCIS，在审）</b>，并获 <b>2026 全球人工智能创新·治理·安全大赛二等奖</b>。</span>
                 </div>
               </div>
             </div>
@@ -293,15 +315,15 @@ nav_order: 1
               <div class="star-list">
                 <div class="star-row">
                   <span class="lang-en"><span class="star-badge star-context">Context</span>Instruction-tuned (Instruct/RLHF) LLMs exhibit rigid syntactic templates in academic writing, whereas unaligned Base Models better match human scholarly distributions; however, direct iterative paraphrasing or filtering by semantic similarity (BERTScore) frequently corrupts regression signs, significance stars, scope qualifiers (e.g., <code>non-SOEs</code> → <code>SOEs</code>), or cross-binds multiple statistics within a sentence.</span>
-                  <span class="lang-zh"><span class="star-badge star-context">背景</span>指令微调（Instruct / RLHF）模型在生成学术文本时带有明显的句式模板偏好，而未对齐的基座模型（Base Model）更贴近人类学者的真实语言分布；但直接用基座模型做迭代改写或仅按语义相似度（BERTScore）筛选候选句，在定量论文场景下极易改错回归正负号、显著性星号、范围限定词（如 <code>non-SOEs</code> → <code>SOEs</code>）或把同句多个统计数值张冠李戴。</span>
+                  <span class="lang-zh"><span class="star-badge star-context">背景</span>经过指令微调（Instruct / RLHF）的模型写学术文章会带明显的固定句式，而没做对齐的基座模型（Base Model）语言分布更贴近人类学者；但如果直接拿基座模型改写，或只按语义相似度（BERTScore）筛候选句，写定量实证论文时很容易改错回归正负号、显著性星号、范围限定词（如 <code>non-SOEs</code> → <code>SOEs</code>），或者把同句几个统计数字张冠李戴。</span>
                 </div>
                 <div class="star-row">
                   <span class="lang-en"><span class="star-badge star-action">Actions</span>Curated <b>3,521 zero-overlap syntactic restructuring pairs</b> across <b>4 disciplines</b> (economics, CS, clinical biomedicine, statistical engineering) to fine-tune <code>Qwen3-4B-Base</code> via high-rank LoRA (<code>rank=128</code>) with single-epoch early stopping; constructed <b>12,580 contrastive samples</b> (multi-number cross-binding, subject-object reversal, polarity flips, qualifier deletions) to fine-tune an academic <code>DeBERTa-v3-Large</code> fact-consistency verifier, and jointly trained a multi-domain discriminator head plus ModernBERT/BERT probes on <b>9,330 samples</b> to eliminate domain shortcut bias.</span>
-                  <span class="lang-zh"><span class="star-badge star-action">动作</span>清洗构建经管、计算机、临床生物医学与统计工程 <b>4 学科共 3,521 对</b>零重叠句式重组样本，对 <code>Qwen3-4B-Base</code> 进行高秩 LoRA（<code>rank=128</code>）单轮早停微调；构造 <b>12,580 条</b>含同句多数值交叉错配、主宾对调、方向写反与删改限定词的对比样本分层微调学术版 <code>DeBERTa-v3-Large</code> 核查模型；同时融合 <b>9,330 条</b>学术与新闻样本联合训练多领域特征判别头与多架构盲测探针，消除将严谨学术术语误判为模型生成痕迹的偏差（人类真实经管论文误报率从 <b>95.8% 降至 8.3%</b>）。</span>
+                  <span class="lang-zh"><span class="star-badge star-action">动作</span>清洗构建经管、计算机、临床生物医学和统计工程 <b>4 个学科共 3,521 对</b>互不重叠论文的句式改写样本，对 <code>Qwen3-4B-Base</code> 做高秩 LoRA（<code>rank=128</code>）单轮早停微调；构造 <b>12,580 条</b>含同句多数字错配、主宾对调、方向写反和删改限定词的对比样本分层微调学术版 <code>DeBERTa-v3-Large</code> 核查模型；同时融合 <b>9,330 条</b>学术与新闻样本联合训练多领域判别头和盲测判别模型，消除把严谨学术术语误判成 AI 生成痕迹的偏差（人类真实经管论文误报率从 <b>95.8% 降到 8.3%</b>）。</span>
                 </div>
                 <div class="star-row">
                   <span class="lang-en"><span class="star-badge star-result">Results</span>Raised the <code>DeBERTa</code> verifier's validation <b>AUROC from 0.913 to 0.998</b> and acceptance rate on human heavy syntactic inversions from <b>49.2% to 98.3%</b> with <b>100% detection</b> of multi-number cross-binding; across a <b>465-paragraph</b> benchmark, achieved <b>100% numerical fidelity</b>, reduced sentence fallback rates from <b>22.7%–26.1% to 0.89%–1.76%</b>, and reached <b>80.0%–93.3%</b> joint pass rates across heterogeneous benchmarks.</span>
-                  <span class="lang-zh"><span class="star-badge star-result">结果</span>微调后的 <code>DeBERTa</code> 核查模型在独立验证集上 <b>AUROC 从 0.913 提升至 0.998</b>，人类大幅句式重组样本通过率从 <b>49.2% 提升至 98.3%</b>，同句多数值错配实现 <b>100% 识别</b>；在 <b>465 段</b>跨学科定量测试集上实现 <b>100% 统计数据零出错</b>，单句退回重抽率从 <b>22.7%–26.1% 降至 0.89%–1.76%</b>，多架构判别基准综合通过率达 <b>80.0%–93.3%</b>（目标投稿 <b>ACL 2027</b>）。</span>
+                  <span class="lang-zh"><span class="star-badge star-result">结果</span>微调后的 <code>DeBERTa</code> 核查模型在独立验证集上 <b>AUROC 从 0.913 提到 0.998</b>，人类学者大幅改写句子的通过率从 <b>49.2% 提到 98.3%</b>，同句多数字错配<b>全部检出（100%）</b>；在 <b>465 段</b>跨学科定量测试集上做到<b>统计数据全部无误</b>，单句打回重生成的比例从 <b>22.7%–26.1% 降到 0.89%–1.76%</b>，多架构学术判别测试综合通过率达到 <b>80.0%–93.3%</b>（拟投 <b>ACL 2027</b>）。</span>
                 </div>
               </div>
             </div>
@@ -357,15 +379,15 @@ nav_order: 1
               <div class="star-list">
                 <div class="star-row">
                   <span class="lang-en"><span class="star-badge star-context">Context</span>Brute-force template enumeration on WorldQuant Brain quickly hits API rate limits on large search spaces and cannot discover new structures, whereas asking an LLM to write full alphas directly often leads to syntax errors or overfitted expressions lacking economic logic.</span>
-                  <span class="lang-zh"><span class="star-badge star-context">背景</span>在 WorldQuant Brain 挖量化因子时，传统模板笛卡尔积穷举在搜索空间变大后极易卡死在平台回测限流上且写不出新结构，而直接让大模型写完整因子又常因语法错误或缺乏经济学逻辑过拟合，需要一套把「大模型出思路」和「代码批量搜索调参」结合起来的自动化工具。</span>
+                  <span class="lang-zh"><span class="star-badge star-context">背景</span>在 WorldQuant Brain 挖量化因子时，传统的模板穷举一旦搜索空间变大，很容易撞上平台回测限流，也挖不出新结构；直接让大模型写完整因子又常因为语法报错或缺乏经济学逻辑导致过拟合，需要一套把「大模型出思路」和「代码批量搜索调参」结合起来的自动化工具。</span>
                 </div>
                 <div class="star-row">
                   <span class="lang-en"><span class="star-badge star-action">Actions</span>Built 6 mining modes around an "AI generates raw signals, code enumerates and verifies, humans make final decisions" workflow: (1) integrated multi-backend LLMs (OpenRouter / Anthropic / Ollama) rotating across 10 economic themes (momentum, value, volatility, etc.) to propose template-free raw factor expressions; (2) implemented a 3-stage progressive pipeline (<em>1st-order time-series ops → 2nd-order cross-sectional grouping → 3rd-order trade-event filtering</em>) keeping Top-N expressions per field, designed two-pass layered pruning (<em>shortlisting Top-K fields with representative windows → full window grid</em>), and used Optuna TPE Bayesian sampling to tune window and decay parameters; (3) added checkpoint resumption (<code>progress.json</code>) and pre-submission checks (Sharpe, Fitness, Turnover, Prod Correlation) for rate-limited batch submission.</span>
-                  <span class="lang-zh"><span class="star-badge star-action">动作</span>按「AI 生成裸信号、代码枚举验证、人做最终判断」开发 6 种挖掘模式：（1）接入多后端 LLM（OpenRouter / Anthropic / Ollama），按动量、价值、波动率等 10 类经济学主题轮询生成不受固定模板限制的原始因子表达式；（2）把经典挖掘流程做成「一阶时序算子 → 二阶截面分组 → 三阶交易事件过滤」三级流水线，各阶按 Sharpe 与 Fitness 阈值过滤且同字段仅留 Top-N 进入下一阶；针对大字段集设计「少量代表性窗口粗筛 Top-K 字段 → 完整窗口网格」两阶段剪枝，并用 Optuna TPE 贝叶斯采样对窗口长度和 Decay 等连续参数做自动精调；（3）实现基于进度快照（<code>progress.json</code>）的断点续跑，并在提交前自动校验 Sharpe、Fitness、Turnover 与线上相关性（Prod Correlation）以批量限速提交。</span>
+                  <span class="lang-zh"><span class="star-badge star-action">动作</span>按「AI 生成裸信号、代码枚举验证、人做最终判断」做了 6 种挖掘模式：（1）接入多后端 LLM（OpenRouter / Anthropic / Ollama），按动量、价值、波动率等 10 类经济学主题轮询生成不受固定模板限制的原始因子表达式；（2）把经典挖掘流程做成「一阶时序算子 → 二阶截面分组 → 三阶交易事件过滤」三级流水线，每阶按 Sharpe 和 Fitness 阈值过滤，同字段只留 Top-N 进入下一阶；针对大字段集设计「先用少量代表性窗口粗筛 Top-K 字段 → 再跑完整窗口网格」的两阶段剪枝，并用 Optuna TPE 贝叶斯采样自动精调窗口长度和 Decay 等连续参数；（3）加上基于 <code>progress.json</code> 的断点续跑，提交前自动检查 Sharpe、Fitness、Turnover 和线上相关性（Prod Correlation），按限速批量提交。</span>
                 </div>
                 <div class="star-row">
                   <span class="lang-en"><span class="star-badge star-result">Results</span>Two-pass pruning <b>cut redundant backtest simulations by ~50%</b> compared with full Cartesian enumeration, automating the local loop from LLM hypothesis generation and batch parameter tuning to quality-gated submission.</span>
-                  <span class="lang-zh"><span class="star-badge star-result">结果</span>两阶段剪枝相比全量笛卡尔积穷举<b>减少了约 50% 的无效回测请求</b>；打通从 LLM 提因子假设、多模式批量回测调参、中断自动续跑到质量门控提交的本地自动化闭环。</span>
+                  <span class="lang-zh"><span class="star-badge star-result">结果</span>两阶段剪枝比全量穷举<b>少了约 50% 的无效回测请求</b>，把大模型提思路、批量回测调参、断点续跑到质检提交跑成一套本地自动化流程，省去了手工改脚本、盯回测和逐条筛指标的重复活。</span>
                 </div>
               </div>
             </div>
@@ -419,15 +441,15 @@ nav_order: 1
               <div class="star-list">
                 <div class="star-row">
                   <span class="lang-en"><span class="star-badge star-context">Context</span>Unconstrained single-agent coding often modifies files blindly without understanding repository structure, while natural-language requirements in Feishu groups usually require manual PRD writing, technical design, and coding across disconnected tools. Built a "fixed pipeline controls flow, specialized agents execute, humans approve key checkpoints" delivery engine (<b>2026 Feishu AI Campus Challenge AI Rising Star &amp; Final Interview Fast-Track</b>).</span>
-                  <span class="lang-zh"><span class="star-badge star-context">背景</span>用纯自主 Coding Agent 开发复杂需求时，模型容易在不了解代码库结构的情况下乱改文件、一步错步步错；而飞书群里提的自然语言需求平时要靠人手写 PRD、拆技术方案再去改代码，中间链路很割裂。为此开发「固定流水线控流程、专门 Agent 干活、关键节点由人拍板」的需求交付引擎（获 <b>2026 飞书 AI 校园挑战赛 AI 新星证书及直通终面奖励</b>）。</span>
+                  <span class="lang-zh"><span class="star-badge star-context">背景</span>用纯自主 Coding Agent 开发复杂需求时，模型不了解代码库结构容易乱改文件、一步错步步错；而飞书群里提的自然语言需求平时要靠人手写 PRD、拆技术方案再去改代码，链路很割裂。为此开发了「固定流水线控流程、专门 Agent 干活、关键节点由人拍板」的需求交付引擎（获 <b>2026 飞书 AI 校园挑战赛 AI 新星证书及直通终面奖励</b>）。</span>
                 </div>
                 <div class="star-row">
                   <span class="lang-en"><span class="star-badge star-action">Actions</span>(1) Used LangGraph to split delivery into 6 dedicated Agent stages (<em>intake → solution design → code generation → test generation &amp; execution → code review → delivery packaging</em>); connected <code>lark-cli</code> WebSocket to listen to Feishu group messages, auto-create PRD docs and interactive cards, and enforce 2 human approval checkpoints (after solution design and after code review, supporting Approve/Reject and checkpoint recovery); (2) extracted symbol definitions, references, and call chains via Python <code>ast</code> and <code>tree-sitter</code> (Python / JS / TS) before coding so agents understand existing code structure within workspace-bounded file tools, and added a read-only code review stage that automatically feeds blocking issues back to the coding node for one self-repair pass.</span>
-                  <span class="lang-zh"><span class="star-badge star-action">动作</span>（1）基于 LangGraph 将研发流程拆成「需求分析 → 方案设计 → 代码生成 → 测试生成与执行 → 代码评审 → 交付打包」6 个独立 Agent 阶段；通过 <code>lark-cli</code> WebSocket 长连接监听飞书群消息，自动生成 PRD 文档与交互卡片，并在「方案设计后」与「代码评审后」设置 2 处飞书人工审批检查点（支持 Approve / Reject 与断点恢复）；（2）在写代码前先用 Python <code>ast</code> 和 <code>tree-sitter</code>（支持 Python / JS / TS）提取代码库符号定义、引用关系与调用链，让方案与代码 Agent 先看懂现有代码结构再动手，并限制文件工具仅能在工作区目录内读写；在代码评审阶段采用只读审查，发现阻塞性 Bug 时自动把评审意见塞回代码生成节点重跑一次自修复。</span>
+                  <span class="lang-zh"><span class="star-badge star-action">动作</span>（1）基于 LangGraph 把研发流程拆成「需求分析 → 方案设计 → 代码生成 → 测试生成与执行 → 代码评审 → 交付打包」6 个独立 Agent 阶段；通过 <code>lark-cli</code> WebSocket 长连接监听飞书群消息，自动生成 PRD 文档和交互卡片，并在「方案设计后」和「代码评审后」设了 2 处飞书人工审批卡点（支持 Approve / Reject 和断点恢复）；（2）写代码前先用 Python <code>ast</code> 和 <code>tree-sitter</code>（支持 Python / JS / TS）提取代码库的符号定义、引用关系和调用链，让方案与代码 Agent 先看懂现有结构再动手，并把文件读写范围锁在工作区目录内；代码评审阶段只读不改，发现阻塞性 Bug 就自动把意见退回代码生成节点再修一轮。</span>
                 </div>
                 <div class="star-row">
                   <span class="lang-en"><span class="star-badge star-result">Results</span>Enabled an end-to-end loop where sending a single requirement message in a Feishu group drives requirement clarification, solution approval, coding, unit testing, self-review repair, and merge-ready delivery packaging, preventing blind file edits and keeping code changes controllable.</span>
-                  <span class="lang-zh"><span class="star-badge star-result">结果</span>实现「在飞书群发一条需求消息，即可跑完需求澄清、方案审批、写代码跑单测、代码自审修复到产出合并交付包」的完整闭环；通过 AST 索引和两处人工审批卡点，解决了单 Agent 乱改代码和过程不可控的问题。</span>
+                  <span class="lang-zh"><span class="star-badge star-result">结果</span>跑通了「在飞书群发一条需求消息 → 需求澄清、方案审批、写代码跑单测、代码自审修复到产出可直接合并的交付包」的完整流程；靠 AST 索引和两处人工审批卡点，解决了单 Agent 乱改代码和过程不可控的问题。</span>
                 </div>
               </div>
             </div>
