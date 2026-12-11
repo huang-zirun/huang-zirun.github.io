@@ -2,11 +2,12 @@
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[top=0.45in,bottom=0.45in,left=0.65in,right=0.65in]{geometry}
+\usepackage[top=0.55in,bottom=0.55in,left=0.68in,right=0.68in]{geometry}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
+\linespread{1.12}
 
 \newcommand{\companylogo}[1]{\raisebox{-0.18\height}{\includegraphics[height=1.05em]{#1}}\hspace{3.5pt}}
 \newcommand{\threecol}[3]{\makebox[\linewidth][s]{\rlap{#1}\hfill#2\hfill\llap{#3}}}
@@ -20,15 +21,15 @@
   {}{0em}
   {}
   [\titlerule]
-\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
 
 % Compact bullet list matching 10pt hanging indent
 \setlist[itemize]{
   leftmargin=10pt,
   label=\textbullet,
-  itemsep=1.5pt,
-  parsep=0.3pt,
-  topsep=0.8pt
+  itemsep=4pt,
+  parsep=1pt,
+  topsep=3pt
 }
 
 \begin{document}
@@ -44,28 +45,28 @@
   Tianjin University \textbf{~$\cdot$~} Master's Student in Electronic Information \textbf{~$\cdot$~} China \textbf{~$\cdot$~} Last Update: December 11, 2026
 \end{center}
 
-\vspace{-4pt}
+\vspace{2pt}
 
 % ==================== EDUCATION ====================
 \section{Education}
 
-\threecol{\textbf{2025.09 -- Present}}{Electronic Information}{\textbf{Tianjin University}} \\
+\threecol{\textbf{2025.09 -- Present}}{Electronic Information}{\textbf{Tianjin University}} \\[2pt]
 English: CET-6 \\
 Honors: Tianjin University Graduate Academic Scholarship (2$\times$, 2025--2026) \\
 Research Focus: AI for Software Engineering (AI4SE), AI for Science (AI4Science)
 
-\vspace{4pt}
+\vspace{9pt}
 
-\threecol{\textbf{2021.09 -- 2025.06}}{Mechatronic Engineering}{\textbf{Guangdong University of Technology}} \\
+\threecol{\textbf{2021.09 -- 2025.06}}{Mechatronic Engineering}{\textbf{Guangdong University of Technology}} \\[2pt]
 Honors: Outstanding Graduate (Class of 2025); University Excellence Scholarship (3$\times$)
 
 % ==================== PROFESSIONAL EXPERIENCE ====================
 \section{Professional Experience}
 
-\begin{itemize}[leftmargin=0pt,label={}]
-  \item \threecol{\textbf{2026.10 -- 2026.12}}{\textbf{Backend Development Intern}}{\companylogo{../img/logos/volcengine.png}\textbf{Volcano Engine}} \\
+\begin{itemize}[leftmargin=0pt,label={},itemsep=10pt]
+  \item \threecol{\textbf{2026.10 -- 2026.12}}{\textbf{Backend Development Intern}}{\companylogo{../img/logos/volcengine.png}\textbf{Volcano Engine}} \\[2pt]
   \emph{Tech Stack: Go, Python, PostgreSQL, Agent Runtime}
-  \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=2pt,topsep=1pt]
+  \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=6pt,topsep=4pt]
     \item \textbf{1. Eval-Driven Agent Auto-Repair \& Toolchain Optimization} \\
     \textbf{[Context]} Running the daily 5-suite benchmark (252 cases) for production business agents on the shared Staging environment suffered from nightly deployment interrupts and judge model rate limits, dropping completion rates to $\sim$60\% ($\sim$150 cases). Full regression also took 4--6 hours, forcing engineers to inspect logs and patch code manually whenever regressions occurred. \\
     \textbf{[Actions]} (1) \textbf{Isolated Evaluation Scheduling \& Auto-Repair Loop}: Moved daily benchmarks to an isolated candidate instance and dedicated database, using file locks and lease records to serialize scheduled runs and self-iteration tasks without interference. Synced only whitelisted evaluation credentials, added deadline auto-termination with a 30-minute cutoff for new retries, and integrated a private Ark judge model. Built the Go + PostgreSQL auto-repair workflow and admin console: a 1M-context model compares execution logs across today, yesterday, and last week to classify failures into 10 common causes; an offline sandbox then generates patches and reproduction tests prioritizing Go code/scripts over Skills and Prompts, posts an approval card for direct confirmation or feedback-guided regeneration before opening a Draft MR, and runs a two-stage fast replay on the isolated instance (failed cases plus related high-scoring cases, followed by 41 core cases). (2) \textbf{Trace-Driven Toolchain \& Prompt Optimization}: Guided by regression traces, added cross-repository search and explicit data-source boundaries to the MCP code search tool, built batch permission lookup with per-user 180s local caching (supporting multi-field filtering and permission-set diffs), returned redacted recovery guidance on tool errors across 7 shared Skills, and cut $\sim$17k characters of default per-turn prompts via conditional loading and deduplication. \\
@@ -82,9 +83,9 @@ Honors: Outstanding Graduate (Class of 2025); University Excellence Scholarship 
     \textbf{[Results]} Shipped template-free automated redaction across native, scanned, and hybrid PDFs with dual-version outputs, balancing strict sensitive-data compliance with bidding proof value; presented as a flagship team-level Agent case study at an internal engineering showcase (\textbf{360+ attendees}) and advanced Phase-2 batch integration with the bidding platform.
   \end{itemize}
 
-  \item \threecol{\textbf{2026.06 -- 2026.10}}{\textbf{Backend Development Intern}}{\companylogo{../img/logos/feishu.png}\textbf{Feishu (Lark)}} \\
+  \item \threecol{\textbf{2026.06 -- 2026.10}}{\textbf{Backend Development Intern}}{\companylogo{../img/logos/feishu.png}\textbf{Feishu (Lark)}} \\[2pt]
   \emph{Tech Stack: Go, PostgreSQL, Multica, Agent Runtime}
-  \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=2pt,topsep=1pt]
+  \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=6pt,topsep=4pt]
     \item \textbf{1. Requirement Delivery Harness (Built on Open-Source Multica)} \\
     \textbf{[Context]} Local single-agent coding kept context trapped in personal sessions, while the open-source multi-agent platform Multica only offered a web task board without stage approval gates or Feishu notifications---leaving R\&D and requesters unaware when background agents finished or stalled. The team customized Multica into an end-to-end delivery platform from requirement intake to testing. \\
     \textbf{[Actions]} Contributed to the Go + PostgreSQL workflow backend (\emph{parent requirement issue $\rightarrow$ stage containers $\rightarrow$ in-stage DAG execution nodes}) using versioned artifacts for cross-session handoff; owned the \textbf{Feishu notification pipeline and Human-in-the-loop approval integration} (\textbf{49 commits}), building workflow event listeners and delivery handlers for Squad assignment group notifications, creator DM binding and verification code delivery, requester CC mirroring, and unified review cards with artifact summaries for human gate confirmation and stage rework. \\
@@ -96,9 +97,9 @@ Honors: Outstanding Graduate (Class of 2025); University Excellence Scholarship 
     \textbf{[Results]} Raised benchmark accuracy from \textbf{51.6\% to 97.6\%} and KV Cache hit rate to \textbf{80.5\%}, cut uncached input tokens by \textbf{37.0\%--41.7\%}, reduced average latency by \textbf{10.7\%} ($\sim$50s), and cut timeouts by \textbf{50\%+}; enabled the assistant to handle \textbf{71\%} of daily Oncall tickets with a \textbf{95\%} resolution rate, resolving routine inquiries directly with PM, Operations, and TO.
   \end{itemize}
 
-  \item \threecol{\textbf{2025.12 -- Present}}{\textbf{Research Intern}}{\companylogo{../img/logos/ruc.png}\textbf{Renmin University of China, MiaoShou Group}} \\
+  \item \threecol{\textbf{2025.12 -- Present}}{\textbf{Research Intern}}{\companylogo{../img/logos/ruc.png}\textbf{Renmin University of China, MiaoShou Group}} \\[2pt]
   \emph{Tech Stack: Python, PyTorch, Post-Training / Agent}
-  \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=2pt,topsep=1pt]
+  \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=6pt,topsep=4pt]
     \item \textbf{1. MiaoShou Framework: Execution-Grounded Empirical Paper Generation Agent} \\
     \textbf{[Context]} Existing LLM writing systems generate economics and management empirical papers from parametric memory or surface text retrieval, producing regression coefficients, significance levels, and test conclusions that lack actual statistical computation, while suffering from context window overflow, numerical inconsistency, and fabricated citations in 10k+ word drafts. \\
     \textbf{[Actions]} Refactored prototype scripts into a complete \emph{Planner outline planning + statistical code execution + Agent chapter drafting \& verification} pipeline. Given a natural-language research topic, the system connects to \textbf{6 real economics and social science datasets} (CSMAR, CGSS, PSID, etc.), invokes \textbf{16+ econometric method plugins} (FE/RE panel regression, ARIMA, VAR, GARCH, PSM, RDD, etc.) to execute Python statistical code with diagnostic tests (Hausman test, ADF unit root test), and stores generated tables, figures, and formulas in a unified Asset Pool; the Planner dynamically adapts outline depth to target word counts and binds retrieved references via TF-IDF, while the writing Agent drafts chapters with rolling summary memory, injects real assets via placeholders, cross-checks every narrative number against the Asset Pool, and exports formatted Word drafts. \\
