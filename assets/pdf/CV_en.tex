@@ -64,7 +64,7 @@ Honors: Outstanding Graduate (Class of 2025); University Excellence Scholarship 
 
 \begin{itemize}[leftmargin=0pt,label={}]
   \item \threecol{\textbf{2026.10 -- 2026.12}}{\textbf{Backend Development Intern}}{\companylogo{../img/logos/volcengine.png}\textbf{Volcano Engine}} \\
-  \emph{Tech Stack: Go, PostgreSQL, Python, Agent Runtime (VeADK / ACP / Codex / MCP), LLM Wiki, OCR / PDF Processing}
+  \emph{Tech Stack: Go, Python, PostgreSQL, Agent Runtime}
   \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=2pt,topsep=1pt]
     \item \textbf{1. Eval-Driven Agent Auto-Repair \& Toolchain Optimization} \\
     \textbf{[Context]} Running the daily 5-suite benchmark (252 cases) for production business agents on the shared Staging environment suffered from nightly deployment interrupts and judge model rate limits, dropping completion rates to $\sim$60\% ($\sim$150 cases). Full regression also took 4--6 hours, forcing engineers to inspect logs and patch code manually whenever regressions occurred. \\
@@ -83,7 +83,7 @@ Honors: Outstanding Graduate (Class of 2025); University Excellence Scholarship 
   \end{itemize}
 
   \item \threecol{\textbf{2026.06 -- 2026.10}}{\textbf{Backend Development Intern}}{\companylogo{../img/logos/feishu.png}\textbf{Feishu (Lark)}} \\
-  \emph{Tech Stack: Go, PostgreSQL, Multica, Agent Runtime (ACP / Codex / MCP)}
+  \emph{Tech Stack: Go, PostgreSQL, Multica, Agent Runtime}
   \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=2pt,topsep=1pt]
     \item \textbf{1. Requirement Delivery Harness (Built on Open-Source Multica)} \\
     \textbf{[Context]} Local single-agent coding kept context trapped in personal sessions, while the open-source multi-agent platform Multica only offered a web task board without stage approval gates or Feishu notifications---leaving R\&D and requesters unaware when background agents finished or stalled. The team customized Multica into an end-to-end delivery platform from requirement intake to testing. \\
@@ -97,7 +97,7 @@ Honors: Outstanding Graduate (Class of 2025); University Excellence Scholarship 
   \end{itemize}
 
   \item \threecol{\textbf{2025.12 -- Present}}{\textbf{Research Intern}}{\companylogo{../img/logos/ruc.png}\textbf{Renmin University of China, MiaoShou Group}} \\
-  \emph{Tech Stack: Python, PyTorch, LoRA / Post-Training, DeBERTa, RAG, Agent Workflow}
+  \emph{Tech Stack: Python, PyTorch, Post-Training / Agent}
   \begin{itemize}[leftmargin=10pt,label=$\circ$,itemsep=2pt,topsep=1pt]
     \item \textbf{1. MiaoShou Framework: Execution-Grounded Empirical Paper Generation Agent} \\
     \textbf{[Context]} Existing LLM writing systems generate economics and management empirical papers from parametric memory or surface text retrieval, producing regression coefficients, significance levels, and test conclusions that lack actual statistical computation, while suffering from context window overflow, numerical inconsistency, and fabricated citations in 10k+ word drafts. \\
@@ -126,13 +126,13 @@ Honors: Outstanding Graduate (Class of 2025); University Excellence Scholarship 
 
 \begin{itemize}[leftmargin=10pt]
   \item \textbf{DearAlpha: Quantitative Alpha Factor Mining Framework for WorldQuant Brain} \hfill 2026.04 -- 2026.09 \\
-  \emph{Tech Stack: Python, WorldQuant Brain API, Optuna TPE, Multi-LLM} (\texttt{huang-zirun/DearAlpha}) \\
+  \emph{Tech Stack: Python, Optuna, Multi-LLM} (\texttt{huang-zirun/DearAlpha}) \\
   \textbf{[Context]} When mining quantitative factors on WorldQuant Brain, brute-force template enumeration quickly hits API rate limits on large search spaces and cannot discover new structures, whereas asking an LLM to write full alphas directly often leads to syntax errors or overfitted expressions lacking economic grounding. \\
   \textbf{[Actions]} Built 6 mining modes around an ``AI generates raw signals, code enumerates and verifies, humans make final decisions'' workflow: (1) integrated multi-backend LLMs (OpenRouter / Anthropic / Ollama) rotating across 10 economic themes (momentum, value, volatility, etc.) to propose template-free raw factor expressions; (2) implemented a 3-stage progressive pipeline (\emph{1st-order time-series ops $\rightarrow$ 2nd-order cross-sectional grouping $\rightarrow$ 3rd-order trade-event filtering}) keeping only Top-N expressions per field across Sharpe/Fitness thresholds, designed a two-pass layered pruning strategy (\emph{representative windows to shortlist Top-K fields $\rightarrow$ full window grid}), and used Optuna TPE Bayesian sampling to tune continuous window and decay parameters; (3) added snapshot-based checkpoint resumption (\texttt{progress.json}) and automated pre-submission checks (Sharpe, Fitness, Turnover, and Prod Correlation) for rate-limited batch submission. \\
   \textbf{[Results]} Two-pass pruning \textbf{cut redundant backtest simulations by $\sim$50\%} compared with full Cartesian enumeration, automating the local loop from LLM hypothesis generation, batch backtesting, and crash recovery to quality-gated submission.
 
   \item \textbf{DevFlow Engine: AI-Driven Requirement-to-Delivery Workflow Engine} \hfill 2026.04 -- 2026.05 \\
-  \emph{Tech Stack: Python, LangGraph, Python AST, Tree-sitter, lark-cli WebSocket} (\texttt{huang-zirun/lark-agent}) \\
+  \emph{Tech Stack: Python, LangGraph, AST / Tree-sitter} (\texttt{huang-zirun/lark-agent}) \\
   \textbf{[Context]} Unconstrained single-agent coding often modifies files blindly without understanding repository structure, while natural-language requirements posted in Feishu groups usually require manual PRD writing, technical design, and coding across disconnected tools. Built a ``fixed pipeline controls flow, specialized agents execute, humans approve key checkpoints'' delivery engine (\textbf{2026 Feishu AI Campus Challenge AI Rising Star \& Final Interview Fast-Track}). \\
   \textbf{[Actions]} (1) Used LangGraph to split delivery into 6 dedicated Agent stages (\emph{intake $\rightarrow$ solution design $\rightarrow$ code generation $\rightarrow$ test generation \& execution $\rightarrow$ code review $\rightarrow$ delivery packaging}); connected \texttt{lark-cli} WebSocket to listen to Feishu group messages, auto-create PRD docs and interactive cards, and enforce 2 human approval checkpoints (after solution design and after code review, supporting Approve/Reject and checkpoint recovery); (2) extracted symbol definitions, references, and call chains via Python \texttt{ast} and \texttt{tree-sitter} (Python / JS / TS) before coding so agents understand existing code structure within workspace-bounded file tools, and added a read-only code review stage that automatically feeds blocking issues back to the coding node for one self-repair pass. \\
   \textbf{[Results]} Enabled an end-to-end loop where sending a single requirement message in a Feishu group drives requirement clarification, solution approval, coding, unit testing, self-review repair, and merge-ready delivery packaging, preventing blind file edits and keeping complex code changes controllable.

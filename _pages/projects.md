@@ -74,11 +74,9 @@ nav_order: 1
           </div>
           <div class="project-tech-stack">
             <span class="tech-tag">Go</span>
-            <span class="tech-tag">PostgreSQL</span>
             <span class="tech-tag">Python</span>
-            <span class="tech-tag">Agent Runtime (VeADK / ACP / Codex / MCP)</span>
-            <span class="tech-tag">LLM Wiki</span>
-            <span class="tech-tag">OCR / PDF</span>
+            <span class="tech-tag">PostgreSQL</span>
+            <span class="tech-tag">Agent Runtime</span>
           </div>
           <div class="exp-projects-group">
             <div class="exp-subproject">
@@ -190,7 +188,7 @@ nav_order: 1
             <span class="tech-tag">Go</span>
             <span class="tech-tag">PostgreSQL</span>
             <span class="tech-tag">Multica</span>
-            <span class="tech-tag">Agent Runtime (ACP / Codex / MCP)</span>
+            <span class="tech-tag">Agent Runtime</span>
           </div>
           <div class="exp-projects-group">
             <div class="exp-subproject">
@@ -280,10 +278,7 @@ nav_order: 1
           <div class="project-tech-stack">
             <span class="tech-tag">Python</span>
             <span class="tech-tag">PyTorch</span>
-            <span class="tech-tag">LoRA / Post-Training</span>
-            <span class="tech-tag">DeBERTa</span>
-            <span class="tech-tag">RAG</span>
-            <span class="tech-tag">Agent Workflow</span>
+            <span class="tech-tag">Post-Training / Agent</span>
           </div>
           <div class="exp-projects-group">
             <div class="exp-subproject">
@@ -370,8 +365,7 @@ nav_order: 1
           </div>
           <div class="project-tech-stack">
             <span class="tech-tag">Python</span>
-            <span class="tech-tag">WorldQuant Brain API</span>
-            <span class="tech-tag">Optuna TPE</span>
+            <span class="tech-tag">Optuna</span>
             <span class="tech-tag">Multi-LLM</span>
           </div>
           <div class="exp-projects-group">
@@ -432,9 +426,7 @@ nav_order: 1
           <div class="project-tech-stack">
             <span class="tech-tag">Python</span>
             <span class="tech-tag">LangGraph</span>
-            <span class="tech-tag">Python AST</span>
-            <span class="tech-tag">Tree-sitter</span>
-            <span class="tech-tag">lark-cli WebSocket</span>
+            <span class="tech-tag">AST / Tree-sitter</span>
           </div>
           <div class="exp-projects-group">
             <div class="exp-subproject">
