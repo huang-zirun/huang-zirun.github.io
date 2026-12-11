@@ -5,7 +5,7 @@ title: CV
 title_zh: 简历
 nav: true
 nav_order: 3
-redirect: /assets/pdf/CV_en.pdf?v=20261211-9
-redirect_en: /assets/pdf/CV_en.pdf?v=20261211-9
-redirect_zh: /assets/pdf/CV_zh.pdf?v=20261211-9
+redirect: /assets/pdf/CV_en.pdf?v=20261211-10
+redirect_en: /assets/pdf/CV_en.pdf?v=20261211-10
+redirect_zh: /assets/pdf/CV_zh.pdf?v=20261211-10
 ---
